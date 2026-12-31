@@ -92,9 +92,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 </style>
 <main class="main wrap">
 <form class="card" id="f" novalidate>
-  <fieldset id="f1">
+  <fieldset>
     <legend><i>١</i>وجهة الدراسة</legend>
-    <p class="hint" id="pre" hidden></p>
     <span class="lbl">الدولة <em>*</em></span>
     <div class="chips" id="countries"></div>
     <p class="hint" id="cnote"></p>
@@ -122,17 +121,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
       <div><label class="lbl" for="phone">رقم الواتساب <em>*</em></label><input type="tel" id="phone" dir="ltr" placeholder="+249 …" autocomplete="tel"></div>
       <div><label class="lbl" for="cert">الشهادة والنسبة</label><input type="text" id="cert" placeholder="مثال: ثانوية سودانية ٨٥٪"></div>
     </div>
-  </fieldset>
-
-  <fieldset>
-    <legend><i>٣</i>الخدمات المطلوبة</legend>
-    <div class="checks" id="services"></div>
     <label class="lbl" for="note">ملاحظات أو أسئلة</label>
     <textarea id="note" placeholder="موعد السفر المتوقع، المنحة، أي استفسار…"></textarea>
   </fieldset>
 
   <fieldset>
-    <legend><i>٤</i>المستندات</legend>
+    <legend><i>٣</i>المستندات</legend>
     <p style="margin:0 0 12px;color:var(--mut);font-size:15px">أرفق صورًا واضحة ليكتمل طلبك ونبدأ التقديم لك مباشرة.</p>
     <div class="ups">
       <label class="up" id="up-pass"><input type="file" id="f-pass" accept="image/*,application/pdf"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8.5 16.5h7"/></svg></span><span><b>صورة الجواز <em style="color:var(--err);font-style:normal">*</em></b><small>صورة أو PDF</small></span><button type="button" class="x" aria-label="إزالة الجواز">×</button></label>
@@ -211,14 +205,12 @@ const C=[
 ];
 const M=["الطب البشري", "طب الأسنان", "الصيدلة", "التمريض", "الهندسة", "علوم الحاسوب", "إدارة الأعمال", "القانون"];
 const LG='سنة لغة تركية';
-const S=['اختيار التخصص والجامعة','القبول الجامعي','الاستقبال من المطار','السكن'];
 const $=id=>document.getElementById(id);
 const F={pass:null,cert:null,deg:null};
 const URLS={};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chip=(g,v,t)=>`<label class="chip"><input type="${t}" name="${g}" value="${esc(v)}"><span>${esc(v)}</span></label>`;
 $('countries').innerHTML=C.map(c=>chip('c',c.n,'radio')).join('');
-$('services').innerHTML=S.map(s=>`<label class="ck"><input type="checkbox" name="s" value="${esc(s)}" checked>${esc(s)}</label>`).join('');
 $('wn').innerHTML=[...Object.entries(NUM).map(([k,n])=>[k,`<b>${n[2]}</b> <bdi dir="ltr">${n[1]}</bdi>`]),['new','<b>لم أتواصل معكم بعد</b>']].map(([k,h])=>`<label class="ck"><input type="radio" name="wn" value="${k}"><span>${h}</span></label>`).join('');
 const val=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
 const cur=()=>C.find(x=>x.n===val('c'))||C[0];
@@ -238,23 +230,9 @@ function fillUni(){
   if(c.d.length===1)document.querySelector('input[name="d"]').checked=true;
   $('cnote').textContent=c.h;$('major').value='';fillMaj();
 }
-/* اختيار جاهز من زر «قدّم» في صفحة التخصصات */
-const PQ=new URLSearchParams(location.search),PU={near:0,ciu:1,aydin:3,kyr:4,gau:5,alasia:6,kilis:0,UR:0,UOK:1,ULK:2,UNILAK:3,INES:4,kalinga:0},PD={b:'بكالوريوس',m:'ماجستير',d:'دبلوم',t:LG};
-const offer=()=>PQ.get('o')==='1'&&cur().k==='cyprus'&&$('uni').selectedIndex===PU.aydin+1;
-function prefill(){
-  const d=PD[PQ.get('d')],rd=[...document.querySelectorAll('input[name="d"]')].find(e=>e.value===d);if(!rd)return;
-  rd.checked=true;fillMaj();
-  const u=PU[PQ.get('u')],m=(PQ.get('m')||'').slice(0,80);
-  if(!isLang()){
-    if(u!==undefined&&cur().u[u])$('uni').selectedIndex=u+1;
-    const rm=[...document.querySelectorAll('input[name="m"]')].find(e=>e.value===m);if(rm)rm.checked=true;else $('major').value=m;
-  }
-  $('pre').textContent='اخترت: '+[isLang()?LG:m,isLang()?'':d,isLang()?'':$('uni').value,cur().n].filter(Boolean).join('، ')+(offer()?'، بنظام عرض الـ500':'')+'. أكمل بياناتك لإرسال الطلب.';$('pre').hidden=false;
-  $('f1').addEventListener('input',()=>{$('pre').hidden=true},{once:true});
-}
 function data(){
   const t=id=>$(id).value.trim();
-  return{c:val('c'),u:$('uni').value,d:val('d'),m:t('major')||val('m'),name:t('name'),nat:t('nat'),res:t('res'),phone:t('phone'),cert:t('cert'),s:[...document.querySelectorAll('input[name="s"]:checked')].map(x=>x.value),note:t('note'),mom:cur().k==='turkey'?t('mother'):''};
+  return{c:val('c'),u:$('uni').value,d:val('d'),m:t('major')||val('m'),name:t('name'),nat:t('nat'),res:t('res'),phone:t('phone'),cert:t('cert'),note:t('note'),mom:cur().k==='turkey'?t('mother'):''};
 }
 function text(x,to){
   const L=['🎓 طلب تقديم جديد — يسرا للدراسة في الخارج',''];
@@ -268,8 +246,6 @@ function text(x,to){
   L.push('🏛️ الجامعة: '+(isLang()?'حسب مكان القبول':x.u));
   L.push('🎓 الدرجة: '+(x.d||'—'));
   if(!isLang())L.push('📚 التخصص: '+(x.m||'لم يحدد'));
-  if(offer())L.push('🎁 العرض: عرض الـ500 (السنة الأولى 2,500 يورو، ثم 500 يورو لكل سنة)');
-  if(x.s.length)L.push('🧾 الخدمات: '+x.s.join('، '));
   if(x.note)L.push('','📝 ملاحظات: '+x.note);
   L.push('','📎 المستندات: الجواز '+(F.pass?'✅':'❌')+(isLang()?' | الشهادة ':' | الشهادة الثانوية ')+(F.cert?'✅':'❌')+(isDeg()?' | الشهادة الجامعية '+(F.deg?'✅':'❌'):''));
   if(F.pass||F.cert||F.deg)L.push(to?'(المستندات في الرسالة التالية)':'(المستندات مرفقة مع الطلب)');
@@ -377,9 +353,8 @@ $('copy').addEventListener('click',async()=>{
   $('msg').className='msg';
 });
 {const k=location.hash.slice(1),i=Math.max(0,C.findIndex(c=>c.k===k));document.querySelectorAll('input[name="c"]')[i].checked=true}
-if(NUM[src])document.querySelector('input[name="wn"][value="'+src+'"]').checked=true;
-fillUni();prefill();render();
+fillUni();render();
 }
 </script>
-<script src="visits.js" defer></script></body>
+</body>
 </html>
