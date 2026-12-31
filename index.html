@@ -97,8 +97,11 @@ const NUM={sd:'249924015888',tr:'905338211183'};let wk='';try{wk=localStorage.ge
 /* ?w=tr أو ?w=sd : رابط رسالة الترحيب، يثبّت رقم الطالب */
 let src=new URLSearchParams(location.search).get('w')||'';if(!NUM[src])src='';
 if(src){wk=src;try{localStorage.setItem('yosra-wa',wk);localStorage.setItem('yosra-src',src)}catch(e){}}else try{src=localStorage.getItem('yosra-src')||''}catch(e){}
-if(!NUM[wk]){wk=Math.random()<.5?'sd':'tr';try{localStorage.setItem('yosra-wa',wk)}catch(e){}}
-const WA=NUM[wk],CNA={cyprus:'قبرص',turkey:'تركيا',rwanda:'رواندا',india:'الهند'};
+/* توزيع بالترتيب: واحد للسوداني والبعده للتركي. لو تعذّر العدّاد يبقى الاختيار العشوائي */
+const turn=done=>{const save=()=>{try{localStorage.setItem('yosra-wa',wk)}catch(e){}};if(!/(^|\.)yosrastudy\.(github\.io|com)$/.test(location.hostname)){save();return}
+fetch('https://abacus.jasoncameron.dev/hit/yosrastudy.com/wa-turn',{cache:'no-store',keepalive:true}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{wk=d.value%2?'tr':'sd';done()}).catch(()=>{}).then(save)};
+if(!NUM[wk]){wk=Math.random()<.5?'sd':'tr';turn(()=>{WA=NUM[wk];const a=document.getElementById('wa');a.href=a.href.replace(/me\/\d+/,'me/'+WA)})}
+let WA=NUM[wk];const CNA={cyprus:'قبرص',turkey:'تركيا',rwanda:'رواندا',india:'الهند'};
 let L='ar';const X=(a,e)=>L==='en'?e:a,CNE={cyprus:'Cyprus',turkey:'Turkey',rwanda:'Rwanda',india:'India'},cn=c=>X(CNA,CNE)[c];
 const UNE={near:'Near East University',ciu:'Cyprus International University',aydin:'Cyprus Aydin University',kyr:'University of Kyrenia',gau:'Girne American University',alasia:'International University of Alasia',kilis:'Kilis 7 Aralik University',UR:'University of Rwanda',UOK:'University of Kigali',ULK:'Kigali Independent University (ULK)',UNILAK:'UNILAK',INES:'INES-Ruhengeri',kalinga:'Kalinga University'},un=u=>X(UN,UNE)[u];
 const UN={near:'الشرق الأدنى',ciu:'قبرص الدولية',aydin:'أيدن',kyr:'كيرينيا',gau:'الجامعة الأمريكية',alasia:'ألاسيا العالمية',kilis:'جامعة كلس 7 ديسمبر',

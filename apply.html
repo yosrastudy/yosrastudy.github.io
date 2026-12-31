@@ -193,8 +193,11 @@ const NUM={sd:['249924015888','+249 92 401 5888','الرقم السوداني'],
 let wk='';try{wk=localStorage.getItem('yosra-wa')||''}catch(e){}
 let src=new URLSearchParams(location.search).get('w')||'';if(!NUM[src])try{src=localStorage.getItem('yosra-src')||''}catch(e){src=''}
 if(NUM[src])wk=src;
-if(!NUM[wk])wk=Math.random()<.5?'sd':'tr';
-const keep=()=>{try{localStorage.setItem('yosra-wa',wk)}catch(e){}};keep();
+/* توزيع بالترتيب: واحد للسوداني والبعده للتركي. لو تعذّر العدّاد يبقى الاختيار العشوائي */
+const turn=done=>{const save=()=>{try{localStorage.setItem('yosra-wa',wk)}catch(e){}};if(!/(^|\.)yosrastudy\.(github\.io|com)$/.test(location.hostname)){save();return}
+fetch('https://abacus.jasoncameron.dev/hit/yosrastudy.com/wa-turn',{cache:'no-store',keepalive:true}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{wk=d.value%2?'tr':'sd';done()}).catch(()=>{}).then(save)};
+const fresh=!NUM[wk];if(fresh)wk=Math.random()<.5?'sd':'tr';
+const keep=()=>{try{localStorage.setItem('yosra-wa',wk)}catch(e){}};if(!fresh)keep();
 const REC='رشّحوا لي الجامعة المناسبة';
 const C=[
  {k:'cyprus',n:'قبرص الشمالية',u:['جامعة الشرق الأدنى (Near East)','جامعة قبرص الدولية (CIU)','جامعة فاينال الدولية (Final)','جامعة قبرص آيدن (Aydin)','جامعة كيرينيا (Kyrenia)','الجامعة الأمريكية (GAU)','جامعة ألاسيا العالمية (Alasia)'],d:['بكالوريوس','ماجستير','دكتوراه','دبلوم'],m:{},h:'السفر إلى قبرص الشمالية لا يحتاج تأشيرة، والدراسة باللغة الإنجليزية.'},
@@ -364,6 +367,7 @@ $('copy').addEventListener('click',async()=>{
 });
 {const k=location.hash.slice(1),i=Math.max(0,C.findIndex(c=>c.k===k));document.querySelectorAll('input[name="c"]')[i].checked=true}
 fillUni();prefill();render();
+if(fresh){const was=wk;turn(()=>{if(opened)wk=was;render()})}
 }
 </script>
 <script src="visits.js" defer></script></body>
