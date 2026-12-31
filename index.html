@@ -94,6 +94,9 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 const CL=new Set();
 /* رقمان: كل زائر جديد يأخذ أحدهما عشوائيًا ويبقى عليه في نفس الجهاز */
 const NUM={sd:'249924015888',tr:'905338211183'};let wk='';try{wk=localStorage.getItem('yosra-wa')||''}catch(e){}
+/* ?w=tr أو ?w=sd : رابط رسالة الترحيب، يثبّت رقم الطالب */
+let src=new URLSearchParams(location.search).get('w')||'';if(!NUM[src])src='';
+if(src){wk=src;try{localStorage.setItem('yosra-wa',wk);localStorage.setItem('yosra-src',src)}catch(e){}}else try{src=localStorage.getItem('yosra-src')||''}catch(e){}
 if(!NUM[wk]){wk=Math.random()<.5?'sd':'tr';try{localStorage.setItem('yosra-wa',wk)}catch(e){}}
 const WA=NUM[wk],CNA={cyprus:'قبرص',turkey:'تركيا',rwanda:'رواندا',india:'الهند'};
 let L='ar';const X=(a,e)=>L==='en'?e:a,CNE={cyprus:'Cyprus',turkey:'Turkey',rwanda:'Rwanda',india:'India'},cn=c=>X(CNA,CNE)[c];
@@ -618,7 +621,7 @@ function draw(){
  $('more').hidden=r.length<=S.m;$('more').style.display=r.length<=S.m?'none':'block';$('all').hidden=S.c==='all';
  document.querySelectorAll('#cs button').forEach(b=>{const on=b.dataset.c===S.c;b.setAttribute('aria-pressed',on)});
  document.querySelectorAll('#tb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.i));
- $('ff').href='apply.html#'+S.i;
+ $('ff').href='apply.html'+(NUM[src]?'?w='+src:'')+'#'+S.i;
  $('in').innerHTML=X(INFO,INFE)[S.i].map(([t,l,o])=>`<section><h3>${t}</h3><${o?'ol':'ul'}>${l.map(x=>`<li>${x}</li>`).join('')}</${o?'ol':'ul'}></section>`).join('');
 }
 function pick(c,hash){S.c=c;S.m=24;if(c!=='all')S.i=c;draw();if(hash)try{history.replaceState(null,'',c==='all'?'#all':'#'+c)}catch(e){}}
