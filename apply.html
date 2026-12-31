@@ -98,6 +98,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
     <span class="lbl">الدولة <em>*</em></span>
     <div class="chips" id="countries"></div>
     <p class="hint" id="cnote"></p>
+    <p id="cfee" hidden style="margin:10px 0 0;padding:12px 14px;border-radius:12px;border:1.5px solid var(--gold);background:#fff;font-size:15px;line-height:1.7">رسوم التقديم والقبول لرواندا: <b style="color:var(--gold2);font-size:18px">450 دولارًا</b><br>تُدفع مرة واحدة مع التقديم، وهي غير الرسوم السنوية.</p>
     <label class="lbl" for="uni">الجامعة</label>
     <select id="uni"></select>
     <span class="lbl">الدرجة العلمية <em>*</em></span>
@@ -229,7 +230,7 @@ function fillUni(){
   $('uni').innerHTML=[REC,...c.u].map(u=>`<option>${esc(u)}</option>`).join('');
   $('degrees').innerHTML=c.d.map(d=>chip('d',d,'radio')).join('');
   if(c.d.length===1)document.querySelector('input[name="d"]').checked=true;
-  $('cnote').textContent=c.h;$('major').value='';fillMaj();
+  $('cnote').textContent=c.h;$('cfee').hidden=c.k!=='rwanda';$('major').value='';fillMaj();
 }
 /* اختيار جاهز من زر «قدّم» في صفحة التخصصات */
 const PQ=new URLSearchParams(location.search),PU={near:0,ciu:1,aydin:3,kyr:4,gau:5,alasia:6,kilis:0,UR:0,UOK:1,ULK:2,UNILAK:3,INES:4,kalinga:0},PD={b:'بكالوريوس',m:'ماجستير',d:'دبلوم',t:LG};
@@ -262,6 +263,7 @@ function text(x,to){
   L.push('🎓 الدرجة: '+(x.d||'—'));
   if(!isLang())L.push('📚 التخصص: '+(x.m||'لم يحدد'));
   if(offer())L.push('🎁 العرض: عرض الـ500 (السنة الأولى 2,500 يورو، ثم 500 يورو لكل سنة)');
+  if(cur().k==='rwanda')L.push('💵 رسوم التقديم والقبول: 450 دولارًا مع التقديم (اطّلعت عليها)');
   if(x.note)L.push('','📝 ملاحظات: '+x.note);
   L.push('','📎 المستندات: الجواز '+(F.pass?'✅':'❌')+(isLang()?' | الشهادة ':' | الشهادة الثانوية ')+(F.cert?'✅':'❌')+(isDeg()?' | الشهادة الجامعية '+(F.deg?'✅':'❌'):''));
   if(F.pass||F.cert||F.deg)L.push(to?'(المستندات في الرسالة التالية)':'(المستندات مرفقة مع الطلب)');
