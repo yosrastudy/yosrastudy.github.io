@@ -92,8 +92,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 </style>
 <main class="main wrap">
 <form class="card" id="f" novalidate>
-  <fieldset>
+  <fieldset id="f1">
     <legend><i>١</i>وجهة الدراسة</legend>
+    <p class="hint" id="pre" hidden></p>
     <span class="lbl">الدولة <em>*</em></span>
     <div class="chips" id="countries"></div>
     <p class="hint" id="cnote"></p>
@@ -237,6 +238,20 @@ function fillUni(){
   if(c.d.length===1)document.querySelector('input[name="d"]').checked=true;
   $('cnote').textContent=c.h;$('major').value='';fillMaj();
 }
+/* اختيار جاهز من زر «قدّم» في صفحة التخصصات */
+const PQ=new URLSearchParams(location.search),PU={near:0,ciu:1,aydin:3,kyr:4,gau:5,alasia:6,kilis:0,UR:0,UOK:1,ULK:2,UNILAK:3,INES:4,kalinga:0},PD={b:'بكالوريوس',m:'ماجستير',d:'دبلوم',t:LG};
+const offer=()=>PQ.get('o')==='1'&&cur().k==='cyprus'&&$('uni').selectedIndex===PU.aydin+1;
+function prefill(){
+  const d=PD[PQ.get('d')],rd=[...document.querySelectorAll('input[name="d"]')].find(e=>e.value===d);if(!rd)return;
+  rd.checked=true;fillMaj();
+  const u=PU[PQ.get('u')],m=(PQ.get('m')||'').slice(0,80);
+  if(!isLang()){
+    if(u!==undefined&&cur().u[u])$('uni').selectedIndex=u+1;
+    const rm=[...document.querySelectorAll('input[name="m"]')].find(e=>e.value===m);if(rm)rm.checked=true;else $('major').value=m;
+  }
+  $('pre').textContent='اخترت: '+[isLang()?LG:m,isLang()?'':d,isLang()?'':$('uni').value,cur().n].filter(Boolean).join('، ')+(offer()?'، بنظام عرض الـ500':'')+'. أكمل بياناتك لإرسال الطلب.';$('pre').hidden=false;
+  $('f1').addEventListener('input',()=>{$('pre').hidden=true},{once:true});
+}
 function data(){
   const t=id=>$(id).value.trim();
   return{c:val('c'),u:$('uni').value,d:val('d'),m:t('major')||val('m'),name:t('name'),nat:t('nat'),res:t('res'),phone:t('phone'),cert:t('cert'),s:[...document.querySelectorAll('input[name="s"]:checked')].map(x=>x.value),note:t('note'),mom:cur().k==='turkey'?t('mother'):''};
@@ -253,6 +268,7 @@ function text(x){
   L.push('🏛️ الجامعة: '+(isLang()?'حسب مكان القبول':x.u));
   L.push('🎓 الدرجة: '+(x.d||'—'));
   if(!isLang())L.push('📚 التخصص: '+(x.m||'لم يحدد'));
+  if(offer())L.push('🎁 العرض: عرض الـ500 (السنة الأولى 2,500 يورو، ثم 500 يورو لكل سنة)');
   if(x.s.length)L.push('🧾 الخدمات: '+x.s.join('، '));
   if(x.note)L.push('','📝 ملاحظات: '+x.note);
   L.push('','📎 المستندات: الجواز '+(F.pass?'✅':'❌')+(isLang()?' | الشهادة ':' | الشهادة الثانوية ')+(F.cert?'✅':'❌')+(isDeg()?' | الشهادة الجامعية '+(F.deg?'✅':'❌'):''));
@@ -342,7 +358,7 @@ $('copy').addEventListener('click',async()=>{
 });
 {const k=location.hash.slice(1),i=Math.max(0,C.findIndex(c=>c.k===k));document.querySelectorAll('input[name="c"]')[i].checked=true}
 if(NUM[src])document.querySelector('input[name="wn"][value="'+src+'"]').checked=true;
-fillUni();render();
+fillUni();prefill();render();
 }
 </script>
 <script src="visits.js" defer></script></body>
