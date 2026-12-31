@@ -1,346 +1,526 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>التقديم مع يسرا</title>
-<meta name="claude:search" content="صفحة تقديم للطلاب الراغبين في الدراسة بالخارج: يختار الطالب الدولة والجامعة والدرجة والتخصص والخدمات، ويكتب بياناته ويرفق صورة الجواز والشهادة الثانوية، ثم يرسل طلبه جاهزاً عبر واتساب. تصميم أنيق بالذهبي والفحمي مع معاينة حية للرسالة. تشبه نموذج تسجيل أو استمارة قبول جامعي.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<title>ابحث عن تخصصك | يسرا للدراسة في الخارج</title>
+<meta property="og:title" content="ابحث عن تخصصك | يسرا للدراسة في الخارج"><meta property="og:description" content="تخصصات ورسوم وجامعات قبرص وتركيا ورواندا المتاحة للتقديم."><meta property="og:url" content="https://yosrastudy.com/"><link rel="canonical" href="https://yosrastudy.com/">
+<meta name="description" content="ابحث عن تخصصك في جامعات قبرص وتركيا ورواندا، وشاهد المدة والرسوم وقدّم عبر واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: elegant, trustworthy, warm — a consultancy, not a shop
-   IDEA: an admission envelope: a form on one side, the sealed message on the other
-   PICTURE: the live WhatsApp request card that fills as the student types
-   COLOUR and TYPE: charcoal ground, gold accent, ivory paper; Almarai throughout
-   LAYOUT: brand bar, short title, form + live card side by side, stacking on phones */
-:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#141416);--paper:light-dark(#ffffff,#1e1e21);--ink:light-dark(#1d1d20,#f2eee6);--mut:light-dark(#6b6660,#a39d93);--line:light-dark(#e6dfd2,#34322f);--gold:#c9a24a;--gold2:light-dark(#9c7a2c,#e0c27a);--char:#1f1f22;--wa:#1f8f4e;--err:#c2412d}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Almarai,Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+:root{--bg:#fbe1e6;--pan:#fff;--ink:#4d1530;--mut:#7b4a5f;--line:#f3c3cf;--rose:#b32561;--pink:#c2185b;--wine:#8c1d4b}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:16px/1.65 Almarai,Tahoma,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.25;text-wrap:balance}a{color:inherit}
+.w{max-width:1120px;margin:auto;padding-inline:max(4vw,16px)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-
+</style></head><body>
 <style>
-.top{background:var(--char);color:#f2eee6;border-bottom:2px solid var(--gold)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.seal{width:46px;height:46px;flex:none}
-.bname{font-weight:800;font-size:19px;line-height:1.15}
-.bname small{display:block;font-weight:400;font-size:13px;color:#d9c48f;letter-spacing:.02em;direction:ltr;text-align:right}
-.soc{display:flex;gap:8px}
-.soc a{display:grid;place-items:center;width:40px;height:40px;border:1px solid #4a4640;border-radius:50%;color:#e0c27a}
-.soc a:hover,.soc a:focus-visible{border-color:var(--gold);outline:none;background:#2a2a2e}
-.soc svg{width:18px;height:18px;fill:currentColor}
+.hd{position:relative;text-align:center;padding:12px 0 0}
+.hd img{width:150px;height:auto;mix-blend-mode:multiply;display:block;margin:auto}
+.lg{position:absolute;inset-block-start:14px;inset-inline-end:max(4vw,16px);display:flex;border:1.5px solid #d98ba0;border-radius:99px;overflow:hidden;color:var(--wine);background:#fff}.lg button{border:0;background:none;min-width:44px;min-height:44px;padding:0 10px;font-size:14px;font-weight:700}.lg [aria-pressed=true]{background:var(--rose);color:#fff}
+.hero{padding:8px 0 20px;text-align:center}
+.hero h1{font-size:clamp(38px,8vw,56px);font-weight:800;color:var(--wine)}
+.hero p{max-width:46ch;margin:6px auto 0}
+.arch{display:flex;flex-wrap:wrap;justify-content:center;gap:0 30px;max-width:350px;margin:20px auto 0}
+.arch button{width:150px;height:150px;padding:0;border:9px solid #fff;border-radius:50%;background:#fff3f6;box-shadow:inset 0 0 0 2.5px #e58fab,0 8px 20px #8c1d4b2e;color:var(--pink);font-size:33px;font-weight:800;transition:background .2s,color .2s}
+.arch button:last-child{margin-top:-14px}
+.arch button[aria-pressed=true]{background:var(--rose);color:#fff;box-shadow:0 0 0 3px var(--rose),0 8px 20px #8c1d4b40}
+@media(min-width:700px){.arch{max-width:none;gap:0 34px}.arch button{width:180px;height:180px;font-size:39px}.arch button:last-child{margin-top:0}}
+.en .arch button{font-size:27px}
+.jp{margin:18px 4px 0}
 </style>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#">
-      <svg class="seal" viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="24" r="22" fill="none" stroke="#c9a24a" stroke-width="1.5"/>
-        <circle cx="24" cy="24" r="18" fill="#2a2a2e" stroke="#c9a24a" stroke-width=".6"/>
-        <path d="M24 13l12 6-12 6-12-6z" fill="#c9a24a"/>
-        <path d="M16 22v6c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5v-6l-8 4z" fill="#e0c27a"/>
-        <path d="M35 19.5v7" stroke="#c9a24a" stroke-width="1.4"/><circle cx="35" cy="27.5" r="1.4" fill="#c9a24a"/>
-      </svg>
-      <span class="bname">يسرا للدراسة في الخارج<small>Yosra International Services</small></span>
-    </a>
-    <nav class="soc" aria-label="حساباتنا">
-      <a href="https://www.tiktok.com/@dr.yosramuaaz" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24"><path d="M16.6 3c.3 2.3 1.7 3.8 4 4v3.2c-1.5.1-2.8-.4-4-1.2v6.3c0 4-3.4 6.4-6.8 5.6-4.4-1-5.6-6.8-2-9.4 1.2-.9 2.7-1.2 4.2-1v3.3c-.7-.2-1.5-.2-2.1.2-1.4.8-1.4 3 .1 3.7 1.5.8 3.4-.2 3.4-2.2V3z"/></svg></a>
-      <a href="https://www.instagram.com/yosra_studyaboard" target="_blank" rel="noopener" aria-label="إنستغرام"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM20.9 7c-.1-1.5-.4-2.8-1.5-3.9S16.9 1.7 15.4 1.6C13.8 1.5 10.2 1.5 8.6 1.6 7.1 1.7 5.8 2 4.7 3.1S3.2 5.5 3.1 7C3 8.6 3 13.4 3.1 15c.1 1.5.4 2.8 1.6 3.9s2.4 1.4 3.9 1.5c1.6.1 5.2.1 6.8 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.6.1-6.4.1-8zm-2.4 10.6a2.9 2.9 0 0 1-1.6 1.6c-1.1.4-3.8.3-4.9.3s-3.8.1-4.9-.3a2.9 2.9 0 0 1-1.6-1.6C5 16.5 5.1 13.8 5.1 12.5S5 8.5 5.5 7.4A2.9 2.9 0 0 1 7.1 5.8c1.1-.4 3.8-.3 4.9-.3s3.8-.1 4.9.3a2.9 2.9 0 0 1 1.6 1.6c.4 1.1.3 3.8.3 5.1s.1 4-.3 5.1z"/></svg></a>
-      <a href="https://www.facebook.com/share/1FrXd9EzDi/" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14 8h3V4.2c-.5-.1-2-.2-3.6-.2C10 4 8.6 6 8.6 9.4V12H5.4v4.2h3.2V22h4.1v-5.8h3.3l.5-4.2h-3.8V9.7c0-1.2.4-1.7 1.3-1.7z"/></svg></a>
-    </nav>
-  </div>
-</header>
-
+<header class="hd"><div class="lg" id="lg" role="group" aria-label="اللغة / Language"><button type="button" data-l="ar" lang="ar">ع</button><button type="button" data-l="en" lang="en">EN</button></div><img alt="يسرا للدراسة في الخارج" src="data:image/png;base64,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"></header>
+<section class="hero"><div class="w"><h1 data-t="h1">ابحث عن تخصصك</h1><p data-t="sub">اختر الدولة، ثم اكتب اسم التخصص لترى الجامعات والمدة والرسوم.</p>
+<div class="arch" id="cs" role="group" aria-label="الدولة"><button type="button" data-c="cyprus" data-t="cyprus">قبرص</button><button type="button" data-c="turkey" data-t="turkey">تركيا</button><button type="button" data-c="rwanda" data-t="rwanda">رواندا</button></div>
+<button class="lnk jp" id="jl" type="button" data-t="jl">سنة لغة تركية</button>
+<button class="lnk jp" id="jp" type="button" data-t="jp">خطوات التقديم والسفر</button>
+</div></section>
 <style>
-.hero{padding:clamp(28px,4vw,52px) 0 8px}
-.hero h1{font-size:clamp(30px,4.6vw,46px);font-weight:800}
-.hero h1 span{color:var(--gold2)}
-.hero p{margin:12px 0 0;color:var(--mut);max-width:60ch;font-size:17px}
-.steps{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:0;list-style:none;color:var(--mut);font-size:14px}
-.steps li{display:flex;align-items:center;gap:8px}
-.steps b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--char);font-size:13px}
+.find input,.find select{width:100%;min-height:50px;border:1.5px solid #d98ba0;border-radius:14px;background:#fff7f8;padding:8px 14px;font-size:16px}
+.box{background:#fff;border-radius:24px;padding:16px}
+.box label{font-size:15px;font-weight:700}
+.go{display:flex;gap:10px;margin-top:6px}.go button{flex:none;min-width:96px;min-height:50px;border:0;border-radius:14px;background:var(--rose);color:#fff;font-size:17px;font-weight:800}
+.find input::placeholder{color:#7d6570}
+.sel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.sel select{margin-top:4px;font-weight:400}
+@media(max-width:560px){.sel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res{padding-block:26px 40px}.cnt{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cnt h2{font-size:22px;font-weight:800}
+.lnk{border:1.5px solid var(--rose);color:var(--wine);font-weight:700;border-radius:99px;background:#fff;min-height:44px;padding:6px 18px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.k{background:var(--pan);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column}
+.k h3{font-size:20px;font-weight:800;color:var(--wine)}.k small{display:block;font-size:13px;color:var(--mut)}
+.k .t{margin-bottom:10px}
+.u{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;border-top:1px solid var(--line);padding:11px 0}
+.u strong{font-size:16px}.u .p{font-size:20px;font-weight:800;color:var(--pink);text-align:end;white-space:nowrap}
+.u .d{font-size:14px;color:var(--mut);line-height:1.5}
+.u a,.ask{display:inline-grid;place-items:center;min-height:44px;padding:4px 18px;border-radius:12px;background:var(--rose);color:#fff;font-weight:800;text-decoration:none}
+.ask{margin-top:auto}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;cursor:pointer}.find .ck input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--rose);margin:0}
+.bd{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#0f6a39;background:#ddf3e5;border-radius:99px;padding:1px 11px;margin-top:4px}.bd::before{content:"";width:8px;height:8px;border-radius:50%;background:#158a4b}
+.bd.x{color:#5d4a52;background:#ece4e7}.bd.x::before{background:#8a757e}
+.shut .p{color:var(--mut)}
+.lv{display:inline-block;background:var(--rose);color:#fff;border-radius:99px;padding:1px 12px;font-size:14px;font-weight:700;vertical-align:middle}
+.of{background:#fbe1e6;border:1.5px dashed var(--rose);border-radius:16px;padding:12px 14px 14px;margin-bottom:12px}.of b{display:inline-block;background:var(--rose);color:#fff;border-radius:99px;padding:2px 14px;font-size:15px}.of p{margin-top:6px;font-size:15px}.of strong{color:var(--pink);font-size:17px}.of a{display:grid;place-items:center;min-height:44px;margin-top:10px;border-radius:12px;border:1.5px solid var(--rose);background:#fff;color:var(--wine);font-weight:800;text-decoration:none}
+.r{font-size:14px;color:var(--mut);padding:9px 0;border-top:1px solid var(--line)}.r b{color:var(--ink)}
+.none{padding:26px;text-align:center;border:1px dashed var(--rose);background:#fff;border-radius:18px}
+#more{display:block;margin:20px auto 0}
 </style>
-<section class="hero wrap">
-  <h1>قدّم على جامعتك <span>في دقائق</span></h1>
-  <p>اختر جامعتك في قبرص الشمالية وتخصصك، واكتب بياناتك، وسيصلنا طلبك كاملاً على واتساب ليتواصل معك فريق يسرا مباشرة.</p>
-  <ol class="steps">
-    <li><b>١</b>اختر وجهتك</li>
-    <li><b>٢</b>اكتب بياناتك</li>
-    <li><b>٣</b>أرسل عبر واتساب</li>
-  </ol>
-</section>
-
+<section class="find"><div class="w"><div class="box"><label for="q" data-t="lq">اسم التخصص</label><div class="go"><input id="q" type="search" autocomplete="off" aria-label="ابحث عن تخصص أو جامعة" placeholder="تمريض، هندسة، قانون"><button type="button" id="go" data-t="go">ابحث</button></div>
+<div class="sel"><label><span data-t="lv">المرحلة</span><select id="v"></select></label><label><span data-t="lf">المجال</span><select id="f"></select></label><label><span data-t="lu">الجامعة</span><select id="u"></select></label><label><span data-t="ls">الترتيب</span><select id="s"><option value="0" data-t="lf">المجال</option><option value="1" data-t="s1">الأقل رسومًا</option><option value="2" data-t="s2">الاسم</option></select></label></div><label class="ck"><input type="checkbox" id="o"><span data-t="oo">اعرض المتاح للتقديم فقط</span></label></div></div></section>
+<main class="w res" id="res"><div class="cnt"><h2 id="n" aria-live="polite"></h2><button class="lnk" id="all" type="button" data-t="all">عرض كل الدول</button></div><div class="list" id="l"></div><button class="lnk" id="more" type="button" data-t="more">عرض المزيد</button></main>
 <style>
-.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding-block:24px 56px;align-items:start}
-@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(0,0,0,.35)}
-fieldset{border:0;margin:0 0 26px;padding:0}
-fieldset:last-of-type{margin-bottom:8px}
-legend{font-weight:800;font-size:19px;margin-bottom:14px;display:flex;align-items:center;gap:10px;padding:0}
-legend i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--char);color:var(--gold);font-size:14px}
-:root[data-theme=dark] legend i{background:#2c2b29}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) legend i{background:#2c2b29}}
-.lbl{display:block;font-weight:700;font-size:15px;margin:14px 0 8px}
-.lbl em{color:var(--err);font-style:normal}
-.lbl small{font-weight:400;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative}
-.chip input{position:absolute;opacity:0;pointer-events:none}
-.chip span{display:flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px;transition:.15s;background:var(--bg)}
-.chip input:checked+span{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--paper));font-weight:700}
-.chip input:focus-visible+span{outline:2px solid var(--gold2);outline-offset:2px}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
-@media(max-width:560px){.grid2{grid-template-columns:minmax(0,1fr)}}
-input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:48px}
-textarea{min-height:84px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
-.bad{border-color:var(--err)!important}
-.hint{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--gold) 13%,var(--paper));font-size:14px;color:var(--ink)}
-.hint:empty{display:none}
-.checks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-@media(max-width:480px){.checks{grid-template-columns:minmax(0,1fr)}}
-.ck{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg)}
-.ck input{width:20px;height:20px;accent-color:var(--gold);flex:none}
-.ck:has(input:checked){border-color:var(--gold)}
-.ups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-@media(max-width:480px){.ups{grid-template-columns:minmax(0,1fr)}}
-.up{position:relative;display:flex;align-items:center;gap:12px;min-height:84px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:14px;background:var(--bg);cursor:pointer}
-.up:hover,.up:focus-within{border-color:var(--gold)}
-.up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-.up .ic{width:52px;height:52px;flex:none;border-radius:10px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;color:var(--gold2)}
-.up .ic img{width:100%;height:100%;object-fit:cover}
-.up .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6}
-.up b{display:block;font-size:15px}
-.up small{display:block;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.up.ok{border-style:solid;border-color:var(--wa)}
-.up.ok small{color:var(--wa);font-weight:700}
-.up .x{position:relative;z-index:2;margin-inline-start:auto;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:18px;cursor:pointer;display:none}
-.up.ok .x{display:block}
-.priv{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.inf{background:#fff;padding:34px 0}
+.inf h2{color:var(--wine);font-size:28px;font-weight:800;margin-bottom:14px}
+.tabs{display:flex;gap:8px;margin-bottom:20px}.tabs button{flex:1;max-width:190px;min-height:46px;border:1.5px solid #d98ba0;border-radius:12px;background:none;font-weight:700}
+.tabs [aria-pressed=true]{background:var(--rose);color:#fff;border-color:var(--rose)}
+.cols{columns:2;column-gap:44px}@media(max-width:760px){.cols{columns:1}}
+.cols section{break-inside:avoid;margin-bottom:24px}.cols h3{color:var(--pink);font-size:19px;margin-bottom:6px}
+.cols ul,.cols ol{margin:0;padding-inline-start:20px}.cols li{margin:6px 0}.cols li::marker{color:var(--pink)}
+.ap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:#fbe1e6;border-radius:24px;padding:20px}.ap h3{font-size:22px;font-weight:800}.ap a{display:grid;place-items:center;min-height:52px;padding:6px 26px;border-radius:12px;background:var(--rose);color:#fff;font-weight:800;font-size:18px;text-decoration:none}@media(max-width:560px){.ap a{width:100%}}
+.ft{padding:30px 0 104px;text-align:center;color:var(--mut);font-size:15px}.ft b{color:var(--ink)}
+.ft nav a{display:inline-block;padding:10px 12px;color:var(--wine)}
+.wa{position:fixed;z-index:9;inset:auto 16px 14px;max-width:420px;margin:auto;min-height:54px;display:grid;place-items:center;border-radius:99px;background:#137a43;color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 6px 18px #4d153055}
 </style>
-<main class="main wrap">
-<form class="card" id="f" novalidate>
-  <fieldset>
-    <legend><i>١</i>وجهة الدراسة</legend>
-    <span class="lbl">الدولة <em>*</em></span>
-    <div class="chips" id="countries"></div>
-    <p class="hint" id="cnote"></p>
-    <label class="lbl" for="uni">الجامعة</label>
-    <select id="uni"></select>
-    <span class="lbl">الدرجة العلمية <em>*</em></span>
-    <div class="chips" id="degrees"></div>
-    <span class="lbl">التخصص <small>(اختر أو اكتب تخصصك)</small></span>
-    <div class="chips" id="majors"></div>
-    <input type="text" id="major" placeholder="أو اكتب التخصص هنا…" style="margin-top:10px" autocomplete="off">
-  </fieldset>
-
-  <fieldset>
-    <legend><i>٢</i>بياناتك</legend>
-    <label class="lbl" for="name">الاسم الكامل <em>*</em></label>
-    <input type="text" id="name" autocomplete="name" placeholder="كما في جواز السفر">
-    <div class="grid2">
-      <div><label class="lbl" for="nat">الجنسية <em>*</em></label><input type="text" id="nat" placeholder="مثال: سوداني، تشادي، يمني"></div>
-      <div><label class="lbl" for="res">بلد الإقامة الحالي</label><input type="text" id="res" placeholder="أين تقيم الآن؟"></div>
-    </div>
-    <div class="grid2">
-      <div><label class="lbl" for="phone">رقم الواتساب <em>*</em></label><input type="tel" id="phone" dir="ltr" placeholder="+249 …" autocomplete="tel"></div>
-      <div><label class="lbl" for="cert">الشهادة والنسبة</label><input type="text" id="cert" placeholder="مثال: ثانوية سودانية ٨٥٪"></div>
-    </div>
-  </fieldset>
-
-  <fieldset>
-    <legend><i>٣</i>الخدمات المطلوبة</legend>
-    <div class="checks" id="services"></div>
-    <label class="lbl" for="note">ملاحظات أو أسئلة</label>
-    <textarea id="note" placeholder="موعد السفر المتوقع، المنحة، أي استفسار…"></textarea>
-  </fieldset>
-
-  <fieldset>
-    <legend><i>٤</i>المستندات</legend>
-    <p style="margin:0 0 12px;color:var(--mut);font-size:15px">أرفق صورة واضحة للجواز والشهادة الثانوية ليكتمل طلبك ونبدأ التقديم لك مباشرة.</p>
-    <div class="ups">
-      <label class="up" id="up-pass"><input type="file" id="f-pass" accept="image/*,application/pdf"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8.5 16.5h7"/></svg></span><span><b>صورة الجواز <em style="color:var(--err);font-style:normal">*</em></b><small>صورة أو PDF</small></span><button type="button" class="x" aria-label="إزالة الجواز">×</button></label>
-      <label class="up" id="up-cert"><input type="file" id="f-cert" accept="image/*,application/pdf"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span><span><b>الشهادة الثانوية <em style="color:var(--err);font-style:normal">*</em></b><small>صورة أو PDF</small></span><button type="button" class="x" aria-label="إزالة الشهادة">×</button></label>
-    </div>
-    <p class="priv">مستنداتك تُرسل إلى واتساب يسرا فقط ولا تُحفظ في هذه الصفحة.</p>
-  </fieldset>
-</form>
-
-<style>
-.side{position:sticky;top:20px;display:grid;gap:14px}
-@media(max-width:900px){.side{position:static}}
-.phone{background:var(--char);border-radius:26px;padding:12px;box-shadow:0 24px 50px -30px rgba(0,0,0,.6);border:1px solid #3a3833}
-.phead{display:flex;align-items:center;gap:10px;padding:6px 8px 12px;color:#f2eee6}
-.av{width:38px;height:38px;border-radius:50%;background:#2c2b29;border:1.5px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-weight:800}
-.phead b{display:block;font-size:15px}.phead small{color:#a39d93;font-size:13px}
-.chat{background:#e9e1d3 radial-gradient(circle at 20% 20%,rgba(201,162,74,.12) 0 2px,transparent 3px) 0 0/22px 22px;border-radius:16px;padding:16px 14px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
-.bub{align-self:flex-start;background:#d8f5c6;color:#1b2a1e;border-radius:14px 4px 14px 14px;padding:12px 14px;max-width:96%;font-size:14.5px;line-height:1.75;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.12);word-break:break-word}
-.bub .ph{color:#7a8a7c}
-.send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--wa);color:#fff;font:800 18px Almarai,sans-serif;text-decoration:none;cursor:pointer}
-.send:hover{filter:brightness(1.06)}.send:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.send svg{width:24px;height:24px;fill:#fff}
-.copy{min-height:46px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;font:700 15px Almarai,sans-serif;cursor:pointer}
-.copy:focus-visible{outline:2px solid var(--gold2)}
-.msg{font-size:14px;margin:0;text-align:center;color:var(--mut);min-height:1.4em}
-.msg.e{color:var(--err);font-weight:700}
-</style>
-<aside class="side" aria-label="معاينة الطلب">
-  <div class="phone">
-    <div class="phead"><span class="av">ي</span><div><b>يسرا للدراسة في الخارج</b><small dir="ltr">+249 92 401 5888</small></div></div>
-    <div class="chat"><div class="bub" id="preview"></div></div>
-  </div>
-  <a class="send" id="send" href="#" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg>
-    أرسل طلبي عبر واتساب
-  </a>
-  <button class="copy" type="button" id="copy">نسخ نص الطلب</button>
-  <p class="msg" id="msg" role="status"></p>
-  <div id="chk" hidden style="border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--paper);font-size:14px">لم يظهر نص الطلب مع المستندات في المحادثة؟ <a href="#" id="txtlink" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:700">أرسل نص الطلب من هنا</a></div>
-  <div id="last" hidden style="border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;background:var(--paper)">
-    <b style="display:block;font-size:16px;margin-bottom:6px">الخطوة الأخيرة 📎</b>
-    <span style="font-size:15px">بعد إرسال الرسالة في واتساب، اضغط علامة الإرفاق في نفس المحادثة وأرسل <b>صورة الجواز</b> و<b>الشهادة الثانوية</b> اللتين اخترتهما هنا، ليكتمل طلبك.</span>
-  </div>
-</aside>
-</main>
-
-<style>
-.foot{background:var(--char);color:#cfc8bb;border-top:2px solid var(--gold);font-size:14px}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding-block:24px}
-.foot b{color:#e0c27a}
-.foot a{color:#f2eee6}
-</style>
-<footer class="foot">
-  <div class="wrap">
-    <div><b>Yosra Study Abroad Services</b> — مكتبنا: بحري، الخرطوم (قرب كبري الحلفايا)</div>
-    <div>واتساب: <span dir="ltr">+249 92 401 5888</span> · <a href="mailto:yosrainternationalservices@gmail.com">yosrainternationalservices@gmail.com</a></div>
-  </div>
-</footer>
-
+<section class="inf" id="info"><div class="w"><h2 data-t="bf">قبل أن تقدّم</h2><div class="tabs" id="tb" role="group" aria-label="معلومات الدولة"><button type="button" data-c="cyprus" data-t="cyprus">قبرص</button><button type="button" data-c="turkey" data-t="turkey">تركيا</button><button type="button" data-c="rwanda" data-t="rwanda">رواندا</button></div><div class="cols" id="in"></div><div class="ap"><div><h3 data-t="rd">جاهز للتقديم؟</h3><p data-t="rp">املأ جميع البيانات في نموذج التقديم.</p></div><a id="ff" href="apply.html" data-t="rf">املأ نموذج التقديم</a></div></div></section>
+<footer class="ft"><div class="w"><b data-t="co">يسرا للدراسة في الخارج</b><br><span data-t="wl">واتساب</span> <bdi dir="ltr">+249 92 401 5888</bdi><nav><a href="https://www.tiktok.com/@dr.yosramuaaz" target="_blank" rel="noopener" data-t="tt">تيك توك</a><a href="https://www.instagram.com/yosra_studyaboard" target="_blank" rel="noopener" data-t="ig">إنستغرام</a><a href="https://www.facebook.com/share/1FrXd9EzDi/" target="_blank" rel="noopener" data-t="fb">فيسبوك</a></nav><span data-t="fn">قد تتغير الرسوم، ويؤكد لك فريق يسرا الرسوم النهائية قبل الدفع.</span></div></footer>
+<a class="wa" id="wa" href="https://wa.me/249924015888" target="_blank" rel="noopener" data-t="wb">تواصل معنا عبر واتساب</a>
+<script src="config.js"></script>
 <script>
 {
-const WA='249924015888';
-const REC='رشّحوا لي الجامعة المناسبة';
-const C=[
- {n:'قبرص الشمالية',u:['جامعة الشرق الأدنى (Near East)','جامعة قبرص الدولية (CIU)','جامعة فاينال الدولية (Final)','جامعة قبرص آيدن (Aydin)','جامعة كيرينيا (Kyrenia)'],h:'السفر إلى قبرص الشمالية لا يحتاج تأشيرة، والدراسة باللغة الإنجليزية.'}
+const CL=new Set();
+const WA='249924015888',CNA={cyprus:'قبرص',turkey:'تركيا',rwanda:'رواندا'};
+let L='ar';const X=(a,e)=>L==='en'?e:a,CNE={cyprus:'Cyprus',turkey:'Turkey',rwanda:'Rwanda'},cn=c=>X(CNA,CNE)[c];
+const UNE={near:'Near East University',ciu:'Cyprus International University',aydin:'Cyprus Aydin University',kyr:'University of Kyrenia',gau:'Girne American University',alasia:'International University of Alasia',kilis:'Kilis 7 Aralik University',UR:'University of Rwanda',UOK:'University of Kigali',ULK:'Kigali Independent University (ULK)',UNILAK:'UNILAK',INES:'INES-Ruhengeri'},un=u=>X(UN,UNE)[u];
+const UN={near:'الشرق الأدنى',ciu:'قبرص الدولية',aydin:'أيدن',kyr:'كيرينيا',gau:'الجامعة الأمريكية',alasia:'ألاسيا العالمية',kilis:'جامعة كلس 7 ديسمبر',
+UR:'جامعة رواندا الوطنية',UOK:'جامعة كيغالي',ULK:'كيغالي المستقلة ULK',UNILAK:'جامعة يونيلاك',INES:'معهد INES روهينغيري'};
+const UC={cyprus:['near','ciu','aydin','kyr','gau','alasia'],turkey:['kilis'],rwanda:['UR','UOK','ULK','UNILAK','INES']};
+/* قبرص: [التخصص, المجال, السنوات, [[الجامعة, السنوي, الدفعة الأولى, عند الوصول]], ملاحظة] باليورو */
+const CY=[
+["العلوم السياسية والإدارة العامة","إدارة وأدبي",4,[["aydin",1500,1000,500],["gau",2200,1000,425]],""],
+["هندسة الميكاترونكس","هندسة",4,[["aydin",1500,1000,500]],""],
+["هندسة أمن المعلومات","هندسة",4,[["aydin",1500,1000,500]],""],
+["الطب البشري","طبي",6,[["near",10958,2000,3479],["kyr",7650,3150],["gau",6500,2000,1600]],""],
+["طب الأسنان","طبي",5,[["near",10170,2000,3085],["ciu",6337,2000],["kyr",7125,2900]],""],
+["الصيدلة","طبي",5,[["near",4147,2000,73.5],["ciu",2574,2000],["kyr",4147,2150],["gau",3000,1250,1250]],""],
+["الطب البيطري","طبي",0,[["near",4147,2000,73.5]],""],
+["التمريض","صحة",4,[["near",2740,1000,370],["ciu",1999,1000,500],["aydin",1500,1000,500],["kyr",2005,1400]],""],
+["العلاج الطبيعي والتأهيل","صحة",4,[["near",2740,1000,370],["ciu",1999,1000,500],["gau",2200,1000,425]],""],
+["التغذية والحميات","صحة",4,[["near",2740,1000,370],["ciu",1999,1000,500],["gau",2200,1000,425]],""],
+["الإسعافات الأولية والطوارئ","صحة",0,[["ciu",1999,1000,500]],""],
+["هندسة الحاسوب","هندسة",4,[["near",2740,1000,370],["ciu",1999,1000,500],["aydin",1500,1000,500],["kyr",2740,1400],["gau",2200,1000,425],["alasia",2450,900,850]],""],
+["الهندسة المدنية","هندسة",4,[["near",2740,1000,370],["ciu",1999,1000,500],["aydin",1500,1000,500],["kyr",2740,1400],["gau",2200,1000,425]],""],
+["الهندسة الكهربائية والإلكترونية","هندسة",4,[["near",2740,1000,370],["ciu",1999,1000,500],["aydin",1500,1000,500],["kyr",2740,1400],["gau",2200,1000,425]],""],
+["هندسة البرمجيات","هندسة",4,[["near",2740,1000,370],["ciu",1999,1000,500],["aydin",1500,1000,500],["kyr",2740,1400],["alasia",2450,900,850]],""],
+["الهندسة الميكانيكية","هندسة",4,[["near",2740,1000,370],["ciu",1999,1000,500],["kyr",2740,1400],["gau",2200,1000,425]],""],
+["هندسة الذكاء الاصطناعي","هندسة",4,[["near",2740,1000,370],["ciu",1999,1000,500]],""],
+["الهندسة الطبية الحيوية","هندسة",4,[["near",2740,1000,370],["ciu",1999,1000,500]],""],
+["هندسة البترول والغاز الطبيعي","هندسة",4,[["near",3225,1000,612.5],["ciu",1999,1000,500]],""],
+["الهندسة الحيوية","هندسة",0,[["near",2740,1000,370],["ciu",1999,1000,500]],""],
+["الهندسة الصناعية","هندسة",0,[["near",2740,1000,370],["ciu",1999,1000,500],["gau",2200,1000,425]],""],
+["هندسة نظم المعلومات","هندسة",0,[["near",2740,1000,370],["ciu",1999,1000,500]],""],
+["الهندسة البيئية","هندسة",0,[["near",2740,1000,370],["ciu",1999,1000,500]],""],
+["الهندسة الطبية","هندسة",0,[["ciu",1999,1000,500]],""],
+["هندسة نظم الطاقة","هندسة",0,[["ciu",1999,1000,500],["gau",2200,1000,425]],""],
+["تكنولوجيا السيارات","هندسة",0,[["near",2740,1000,370]],""],
+["هندسة الأغذية","هندسة",0,[["near",2740,1000,370]],""],
+["علوم المواد وهندسة النانو","هندسة",0,[["near",2740,1000,370]],""],
+["الإنتاج النباتي وتقنياته","هندسة",0,[["ciu",1999,1000,500]],""],
+["العمارة","عمارة وتصميم",4,[["near",2740,1000,370],["ciu",1999,1000,500],["aydin",1500,1000,500],["kyr",2740,1400],["gau",2200,1000,425]],""],
+["العمارة الداخلية / التصميم الداخلي","عمارة وتصميم",4,[["near",2740,1000,370],["ciu",1999,1000,500],["kyr",3225,1400],["gau",2200,1000,425]],""],
+["عمارة المناظر الطبيعية","عمارة وتصميم",0,[["near",2740,1000,370]],""],
+["التصميم الجرافيكي","عمارة وتصميم",0,[["ciu",1999,1000,500],["gau",2200,1000,425]],""],
+["تصميم الاتصال المرئي","عمارة وتصميم",4,[["ciu",1999,1000,500]],""],
+["تقنية البناء","عمارة وتصميم",0,[["ciu",1999,1000,500]],""],
+["إدارة الأعمال","إدارة وأدبي",4,[["near",2740,1000,370],["ciu",1999,1000,500],["aydin",1500,1000,500],["gau",2200,1000,425],["alasia",2450,900,850]],""],
+["إدارة الأعمال الدولية","إدارة وأدبي",4,[["near",2740,1000,370],["kyr",2740,1400],["gau",2200,1000,425]],""],
+["البنوك والتمويل","إدارة وأدبي",4,[["near",2740,1000,370],["aydin",1500,1000,500],["kyr",2740,1400],["gau",2200,1000,425]],""],
+["البنوك والمحاسبة","إدارة وأدبي",0,[["near",2740,1000,370]],""],
+["المحاسبة والتمويل","إدارة وأدبي",0,[["ciu",1999,1000,500]],""],
+["الاقتصاد","إدارة وأدبي",4,[["near",2740,1000,370],["ciu",1999,1000,500],["gau",2200,1000,425]],""],
+["العلاقات الدولية","إدارة وأدبي",4,[["near",2740,1000,370],["ciu",1999,1000,500],["aydin",1500,1000,500],["kyr",2740,1400],["gau",2200,1000,425]],""],
+["علم النفس","إدارة وأدبي",4,[["near",2740,1000,370],["ciu",1999,1000,500],["kyr",2740,1400],["gau",2200,1000,425]],""],
+["القانون الدولي","إدارة وأدبي",4,[["near",2740,1000,370],["ciu",1999,1000,500],["aydin",1500,1000,500]],""],
+["تدريس اللغة الإنجليزية","إدارة وأدبي",4,[["ciu",1999,1000,500],["kyr",2740,1400],["gau",2200,1000,425]],""],
+["اللغة الإنجليزية وآدابها","إدارة وأدبي",0,[["near",2740,1000,370],["gau",2200,1000,425]],""],
+["الترجمة","إدارة وأدبي",0,[["near",2740,1000,370],["ciu",1999,1000,500],["gau",2200,1000,425]],""],
+["الرياضيات","إدارة وأدبي",0,[["near",2740,1000,370]],""],
+["إدارة الموارد البشرية","إدارة وأدبي",0,[["near",2740,1000,370],["gau",2200,1000,425]],""],
+["التسويق","إدارة وأدبي",0,[["near",2740,1000,370],["gau",2200,1000,425]],""],
+["التسويق والإعلام الرقمي","إدارة وأدبي",0,[["ciu",1999,1000,500]],""],
+["نظم المعلومات الإدارية","إدارة وأدبي",4,[["near",2740,1000,370],["ciu",1999,1000,500],["gau",2200,1000,425]],""],
+["نظم المعلومات الحاسوبية","إدارة وأدبي",0,[["near",2740,1000,370]],""],
+["علاقات الاتحاد الأوروبي","إدارة وأدبي",0,[["near",2740,1000,370]],""],
+["العلوم السياسية","إدارة وأدبي",0,[["near",2740,1000,370]],""],
+["الإدارة العامة","إدارة وأدبي",0,[["near",2740,1000,370]],""],
+["الخدمة الاجتماعية","إدارة وأدبي",0,[["ciu",1999,1000,500]],""],
+["الصحافة","إعلام وتقنية",0,[["near",2740,1000,370],["ciu",1999,1000,500]],""],
+["العلاقات العامة والإعلان","إعلام وتقنية",4,[["near",2740,1000,370],["ciu",1999,1000,500],["gau",2200,1000,425]],""],
+["صناعة الأفلام والبث","إعلام وتقنية",0,[["near",2740,1000,370]],""],
+["الراديو والتلفزيون","إعلام وتقنية",4,[["ciu",1999,1000,500],["gau",2200,1000,425]],""],
+["تصميم الألعاب الرقمية","إعلام وتقنية",4,[["ciu",1999,1000,500]],""],
+["تكنولوجيا المعلومات","إعلام وتقنية",4,[["ciu",1999,1000,500]],""],
+["تقنيات الحاسوب والبرمجة (فني)","إعلام وتقنية",0,[["ciu",1999,1000,500]],""],
+["الأحياء الجزيئية والوراثة","إعلام وتقنية",4,[["near",2740,1000,370],["ciu",1999,1000,500]],""],
+["السياحة وإدارة الفنادق","إعلام وتقنية",4,[["near",2740,1000,370],["ciu",1999,1000,500],["aydin",1500,1000,500],["gau",2200,1000,425]],""],
+["فنون الطهي","إعلام وتقنية",4,[["ciu",1999,1000,500],["gau",2200,1000,425]],""],
+["القانون","إدارة وأدبي",4,[["kyr",2740,1400],["alasia",2450,900,850]],""],
+["إدارة اللوجستيات","إدارة وأدبي",4,[["kyr",2740,1400],["gau",2200,1000,425]],""],
+["إدارة الملاحة البحرية","طيران وبحرية",4,[["kyr",3225,1400]],""],
+["هندسة إدارة النقل البحري","طيران وبحرية",4,[["kyr",3225,1400]],""],
+["الهندسة البحرية","طيران وبحرية",4,[["kyr",3225,1400],["gau",2200,1000,425]],""],
+["هندسة الطيران","طيران وبحرية",4,[["kyr",3960,1750]],""],
+["الطيران - تدريب طيار محترف","طيران وبحرية",4,[["kyr",10750,10000]],"كيرينيا: إضافة إلى رسوم التدريب على الطيران 35,000 يورو."],
+["إدارة الطيران","طيران وبحرية",4,[["kyr",3225,1400],["gau",2200,1000,425]],""],
+["رعاية المسنين (دبلوم)","دبلوم سنتان",2,[["kyr",2740,1400]],""],
+["تقنية تركيبات الأسنان (دبلوم)","دبلوم سنتان",2,[["kyr",2740,1400]],""],
+["الطهي (دبلوم)","دبلوم سنتان",2,[["kyr",2740,1400]],""],
+["خدمات الضيافة الجوية (دبلوم)","دبلوم سنتان",2,[["kyr",2740,1400]],""],
+["إدارة النقل الجوي المدني (دبلوم)","دبلوم سنتان",2,[["kyr",2740,1400]],""],
+["إدارة النقل البحري (دبلوم)","دبلوم سنتان",2,[["kyr",2740,1400]],""],
+["إدارة وتشغيل السفن (دبلوم)","دبلوم سنتان",2,[["kyr",2740,1400]],""],
+["آلات السفن (دبلوم)","دبلوم سنتان",2,[["kyr",2740,1400]],""],
+["برمجة الحاسوب (دبلوم)","دبلوم سنتان",2,[["kyr",3225,1400]],""],
+["برمجة الحاسوب والأمن السيبراني (دبلوم)","دبلوم سنتان",2,[["kyr",3225,1400]],""],
+["الترجمة الإنجليزية التطبيقية (دبلوم)","دبلوم سنتان",2,[["kyr",3225,1400]],""],
+["المحاسبة","إدارة وأدبي",4,[["gau",2200,1000,425]],""],
+["الثقافة والأدب الأمريكي","إدارة وأدبي",4,[["gau",2200,1000,425]],""],
+["هندسة السيارات","هندسة",4,[["gau",2200,1000,425]],""],
+["اللغة الصينية وآدابها","إدارة وأدبي",4,[["gau",2200,1000,425]],""],
+["القانون (Common Law)","إدارة وأدبي",4,[["gau",2200,1000,425]],""],
+["تدريس تكنولوجيا الحاسوب والتعليم","إدارة وأدبي",4,[["gau",2200,1000,425]],""],
+["تعليم الطفولة المبكرة","إدارة وأدبي",4,[["gau",2200,1000,425]],""],
+["إدارة الرعاية الصحية","صحة",4,[["gau",2200,1000,425]],""],
+["التأمين والعلوم الاكتوارية","إدارة وأدبي",4,[["gau",2200,1000,425]],""],
+["قيادة السفن (ربان وسطح)","طيران وبحرية",4,[["gau",2200,1000,425]],""],
+["هندسة إدارة آلات السفن","طيران وبحرية",4,[["gau",2200,1000,425]],""],
+["العلاج الوظيفي","صحة",4,[["gau",2200,1000,425]],""],
+["الفنون الأدائية (الرقص)","عمارة وتصميم",4,[["gau",2200,1000,425]],""],
+["إدارة البترول والغاز","إدارة وأدبي",4,[["gau",2200,1000,425]],""],
+["الطيران (Pilotage)","طيران وبحرية",4,[["gau",2200,1000,425]],""],
+["الفنون التشكيلية","عمارة وتصميم",4,[["gau",2200,1000,425]],""],
+["إدارة الترفيه","إدارة وأدبي",4,[["gau",2200,1000,425]],""],
+["إدارة الإنقاذ والكوارث","إدارة وأدبي",4,[["gau",2200,1000,425]],""],
+["الإدارة الرياضية","إدارة وأدبي",4,[["gau",2200,1000,425]],""],
+["العلوم السياسية والعلاقات الدولية","إدارة وأدبي",4,[["alasia",2450,900,850]],""],
+["التجارة والأعمال الدولية","إدارة وأدبي",4,[["alasia",2450,900,850]],""]
 ];
-const D=['بكالوريوس','ماجستير','دكتوراه','دبلوم'];
-const M=['الطب البشري','طب الأسنان','الصيدلة','التمريض','الهندسة','علوم الحاسوب','إدارة الأعمال','القانون'];
-const S=['اختيار التخصص والجامعة','القبول الجامعي','الاستقبال من المطار','السكن'];
-const $=id=>document.getElementById(id);
-const F={pass:null,cert:null};
-const URLS={};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const chip=(g,v,t)=>`<label class="chip"><input type="${t}" name="${g}" value="${esc(v)}"><span>${esc(v)}</span></label>`;
-$('countries').innerHTML=C.map(c=>chip('c',c.n,'radio')).join('');
-$('degrees').innerHTML=D.map(d=>chip('d',d,'radio')).join('');
-$('majors').innerHTML=M.map(m=>chip('m',m,'radio')).join('');
-$('services').innerHTML=S.map(s=>`<label class="ck"><input type="checkbox" name="s" value="${esc(s)}" checked>${esc(s)}</label>`).join('');
-const val=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
-function fillUni(){
-  const c=C.find(x=>x.n===val('c'));
-  const list=c?c.u:[];
-  $('uni').innerHTML=[REC,...list].map(u=>`<option>${esc(u)}</option>`).join('');
-  $('uni').disabled=!c||!list.length;
-  $('cnote').textContent=c?c.h:'';
+/* رواندا: [عربي, إنجليزي, المجال, شرط القبول, [[الجامعة, السنوات, السنوي]]] بالدولار */
+const RW=[
+["الصيدلة","Pharmacy","طبي","med",[["UR",5,1560],["INES",5,2410]]],
+["المختبرات الطبية","Biomedical Laboratory Sciences","صحة","med",[["UR",4,1560],["INES",4,1205]]],
+["التمريض","Nursing","صحة","med",[["UR",4,1560],["INES",4,1030]]],
+["القبالة","Midwifery","صحة","med",[["INES",4,1030]]],
+["التخدير","Anesthesia","صحة","med",[["UR",4,1560],["INES",4,2410]]],
+["التصوير الطبي (الأشعة)","Medical Imaging","صحة","img",[["UR",4,1560]]],
+["علوم الصحة البيئية","Environmental Health Sciences","صحة","x",[["UR",4,1560]]],
+["الطب البيطري","Veterinary Medicine","طبي","x",[["UR",5,1560]]],
+["التقنية الحيوية الغذائية","Food Biotechnology","صحة","x",[["INES",4,850]]],
+["التقنية الحيوية النباتية","Plant Biotechnology","صحة","x",[["INES",4,780]]],
+["الهندسة المدنية","Civil Engineering","هندسة","civ",[["UR",4,1560],["INES",4,1205]]],
+["هندسة المياه","Water Engineering","هندسة","civ",[["INES",4,1205]]],
+["الهندسة المعمارية","Architecture","هندسة","sur",[["UR",5,1560],["INES",5,1560]]],
+["هندسة المساحة","Surveying / Land Survey","هندسة","sur",[["UR",4,1560],["INES",4,1030]]],
+["الهندسة الكهربائية","Electrical Engineering","هندسة","elm",[["UR",4,1560]]],
+["الهندسة الميكانيكية","Mechanical Engineering","هندسة","elm",[["UR",4,1560]]],
+["هندسة التعدين والجيولوجيا","Mining and Geology Engineering","هندسة","x",[["UR",4,1560]]],
+["هندسة الكمبيوتر","Computer Engineering","هندسة","x",[["UR",4,1560]]],
+["علوم الحاسوب","Computer Science","حاسوب وتقنية","cs",[["UOK",3,1100]]],
+["تقنية المعلومات","Information Technology","حاسوب وتقنية","cs",[["UR",4,1560],["UOK",3,1100],["UNILAK",3,520]]],
+["هندسة البرمجيات","Software Engineering","حاسوب وتقنية","cs",[["ULK",4,570],["UNILAK",3,520],["INES",4,970]]],
+["هندسة الشبكات","Networking / Network Engineering","حاسوب وتقنية","cs",[["ULK",4,570],["INES",4,970]]],
+["علم البيانات","Data Science","حاسوب وتقنية","cs",[["ULK",4,570]]],
+["تقنية المعلومات الصناعية","Industrial Information Technology","حاسوب وتقنية","cs",[["INES",4,970]]],
+["تقنية المعلومات التجارية","Business Information Technology","حاسوب وتقنية","cs",[["UOK",3,1100]]],
+["إدارة نظم المعلومات","Information System Management","حاسوب وتقنية","cs",[["UNILAK",3,520]]],
+["المحاسبة","Accounting","إدارة وأدبي","lit",[["UR",4,615],["ULK",3,500],["UOK",3,1100],["INES",4,760]]],
+["إدارة الأعمال","Business Administration","إدارة وأدبي","lit",[["UR",4,615]]],
+["التجارة","Commerce","إدارة وأدبي","lit",[["UR",4,615]]],
+["الاقتصاد","Economics","إدارة وأدبي","lit",[["ULK",3,500],["UOK",3,1100]]],
+["المالية","Finance","إدارة وأدبي","lit",[["ULK",3,500],["UOK",3,1100],["UNILAK",3,500]]],
+["الاقتصاد المالي","Financial Economics","إدارة وأدبي","lit",[["UNILAK",3,500],["INES",4,760]]],
+["الاقتصاد الدولي","International Economics","إدارة وأدبي","lit",[["INES",4,760]]],
+["اقتصاديات التنمية الريفية","Rural Development Economics","إدارة وأدبي","lit",[["INES",4,760]]],
+["الإحصاء التطبيقي في الاقتصاد","Statistics Applied to Economy","إدارة وأدبي","lit",[["INES",4,680]]],
+["التسويق","Marketing","إدارة وأدبي","lit",[["UOK",3,1100]]],
+["التسويق وإدارة الموارد البشرية","Marketing and Human Resources Management","إدارة وأدبي","lit",[["UNILAK",3,500]]],
+["الإدارة التعاونية والمحاسبة","Cooperative Management and Accounting","إدارة وأدبي","lit",[["UNILAK",3,500]]],
+["ريادة الأعمال وإدارتها","Entrepreneurship Development and Management","إدارة وأدبي","lit",[["INES",4,760]]],
+["إدارة اللوازم والمشتريات","Supplies and Procurement Management","إدارة وأدبي","lit",[["UOK",3,1100]]],
+["القانون","Law","إدارة وأدبي","lit",[["UR",4,625],["UOK",3,1100],["UNILAK",3,500],["INES",4,760]]],
+["القانون العام","Public Law","إدارة وأدبي","lit",[["ULK",3,500]]],
+["القانون الخاص","Private Law","إدارة وأدبي","lit",[["ULK",3,500]]],
+["العلاقات الدولية","International Relations","إدارة وأدبي","lit",[["ULK",3,500]]],
+["الإدارة العامة والحوكمة","Public Administration and Governance","إدارة وأدبي","lit",[["UOK",3,1100],["INES",4,760]]],
+["العلوم الإدارية","Administrative Science","إدارة وأدبي","lit",[["ULK",3,500]]],
+["دراسات التنمية","Development Studies","إدارة وأدبي","lit",[["ULK",3,500]]],
+["التنمية الريفية","Rural Development","إدارة وأدبي","lit",[["ULK",3,500],["UNILAK",3,520]]],
+["علم الاجتماع","Sociology","إدارة وأدبي","lit",[["UR",4,615],["ULK",3,500]]],
+["الدراسات السكانية","Population Studies","إدارة وأدبي","lit",[["ULK",3,500]]],
+["الصحافة","Journalism","إدارة وأدبي","lit",[["UR",4,625]]],
+["إدارة الطوارئ والكوارث","Emergency and Disaster Management","إدارة وأدبي","lit",[["UNILAK",3,520]]],
+["الإدارة البيئية والمحافظة على البيئة","Environmental Management and Conservation","إدارة وأدبي","lit",[["UNILAK",3,520]]],
+["إدارة الأراضي والتقييم","Land Management and Valuation","إدارة وأدبي","lit",[["INES",4,850]]],
+["تقييم وإدارة العقارات","Valuation and Property Management","إدارة وأدبي","lit",[["INES",4,850]]],
+["علوم المعلومات وإدارة المكتبات","Information Sciences and Library Management","إدارة وأدبي","lit",[["INES",4,680]]],
+["تعليم تنمية الطفولة المبكرة","Early Childhood Development Education","إدارة وأدبي","lit",[["UOK",3,1100]]],
+["اللغة الإنجليزية والفرنسية مع التربية","English-French with Education","إدارة وأدبي","lit",[["INES",4,545]]]
+];
+/* تركيا: [التخصص, المجال, السنوات] */
+const TR=[
+["سنة لغة تركية","لغة",0]
+];
+/* أسماء التخصصات بالإنجليزية */
+const EN={
+"العلوم السياسية والإدارة العامة": "Political Science and Public Administration",
+"هندسة الميكاترونكس": "Mechatronics Engineering",
+"هندسة أمن المعلومات": "Information Security Engineering",
+"الطب البشري": "Medicine",
+"طب الأسنان": "Dentistry",
+"الصيدلة": "Pharmacy",
+"الطب البيطري": "Veterinary Medicine",
+"التمريض": "Nursing",
+"العلاج الطبيعي والتأهيل": "Physiotherapy and Rehabilitation",
+"التغذية والحميات": "Nutrition and Dietetics",
+"الإسعافات الأولية والطوارئ": "First Aid and Emergency",
+"هندسة الحاسوب": "Computer Engineering",
+"الهندسة المدنية": "Civil Engineering",
+"الهندسة الكهربائية والإلكترونية": "Electrical and Electronic Engineering",
+"هندسة البرمجيات": "Software Engineering",
+"الهندسة الميكانيكية": "Mechanical Engineering",
+"هندسة الذكاء الاصطناعي": "Artificial Intelligence Engineering",
+"الهندسة الطبية الحيوية": "Biomedical Engineering",
+"هندسة البترول والغاز الطبيعي": "Petroleum and Natural Gas Engineering",
+"الهندسة الحيوية": "Bioengineering",
+"الهندسة الصناعية": "Industrial Engineering",
+"هندسة نظم المعلومات": "Information Systems Engineering",
+"الهندسة البيئية": "Environmental Engineering",
+"الهندسة الطبية": "Medical Engineering",
+"هندسة نظم الطاقة": "Energy Systems Engineering",
+"تكنولوجيا السيارات": "Automotive Technology",
+"هندسة الأغذية": "Food Engineering",
+"علوم المواد وهندسة النانو": "Materials Science and Nanotechnology Engineering",
+"الإنتاج النباتي وتقنياته": "Plant Production and Technologies",
+"العمارة": "Architecture",
+"العمارة الداخلية / التصميم الداخلي": "Interior Architecture / Interior Design",
+"العمارة الداخلية": "Interior Architecture",
+"عمارة المناظر الطبيعية": "Landscape Architecture",
+"التصميم الجرافيكي": "Graphic Design",
+"تصميم الاتصال المرئي": "Visual Communication Design",
+"تقنية البناء": "Construction Technology",
+"إدارة الأعمال": "Business Administration",
+"إدارة الأعمال الدولية": "International Business Management",
+"البنوك والتمويل": "Banking and Finance",
+"البنوك والمحاسبة": "Banking and Accounting",
+"المحاسبة والتمويل": "Accounting and Finance",
+"الاقتصاد": "Economics",
+"العلاقات الدولية": "International Relations",
+"علم النفس": "Psychology",
+"القانون الدولي": "International Law",
+"تدريس اللغة الإنجليزية": "English Language Teaching",
+"اللغة الإنجليزية وآدابها": "English Language and Literature",
+"الترجمة": "Translation",
+"الرياضيات": "Mathematics",
+"إدارة الموارد البشرية": "Human Resources Management",
+"التسويق": "Marketing",
+"التسويق والإعلام الرقمي": "Marketing and Digital Media",
+"نظم المعلومات الإدارية": "Management Information Systems",
+"نظم المعلومات الحاسوبية": "Computer Information Systems",
+"علاقات الاتحاد الأوروبي": "European Union Relations",
+"العلوم السياسية": "Political Science",
+"الإدارة العامة": "Public Administration",
+"الخدمة الاجتماعية": "Social Work",
+"الصحافة": "Journalism",
+"العلاقات العامة والإعلان": "Public Relations and Advertising",
+"صناعة الأفلام والبث": "Film Making and Broadcasting",
+"الراديو والتلفزيون": "Radio and Television",
+"الراديو والتلفزيون والسينما": "Radio, Television and Cinema",
+"تصميم الألعاب الرقمية": "Digital Game Design",
+"تكنولوجيا المعلومات": "Information Technology",
+"تقنيات الحاسوب والبرمجة (فني)": "Computer Technology and Programming (technician)",
+"الأحياء الجزيئية والوراثة": "Molecular Biology and Genetics",
+"السياحة وإدارة الفنادق": "Tourism and Hotel Management",
+"فنون الطهي": "Culinary Arts",
+"القانون": "Law",
+"إدارة اللوجستيات": "Logistics Management",
+"إدارة الملاحة البحرية": "Maritime Navigation Management",
+"هندسة إدارة النقل البحري": "Maritime Transport Management Engineering",
+"الهندسة البحرية": "Marine Engineering",
+"هندسة الطيران": "Aviation Engineering",
+"الطيران - تدريب طيار محترف": "Aviation (professional pilot training)",
+"إدارة الطيران": "Aviation Management",
+"رعاية المسنين (دبلوم)": "Elderly Care (diploma)",
+"تقنية تركيبات الأسنان (دبلوم)": "Dental Prosthetics Technology (diploma)",
+"الطهي (دبلوم)": "Cookery (diploma)",
+"خدمات الضيافة الجوية (دبلوم)": "Cabin Services (diploma)",
+"إدارة النقل الجوي المدني (دبلوم)": "Civil Air Transport Management (diploma)",
+"إدارة النقل البحري (دبلوم)": "Maritime Transport Management (diploma)",
+"إدارة وتشغيل السفن (دبلوم)": "Ship Management and Operation (diploma)",
+"آلات السفن (دبلوم)": "Ship Machinery (diploma)",
+"برمجة الحاسوب (دبلوم)": "Computer Programming (diploma)",
+"برمجة الحاسوب والأمن السيبراني (دبلوم)": "Computer Programming and Cyber Security (diploma)",
+"الترجمة الإنجليزية التطبيقية (دبلوم)": "Applied English Translation (diploma)",
+"المحاسبة": "Accounting",
+"الثقافة والأدب الأمريكي": "American Culture and Literature",
+"هندسة السيارات": "Automotive Engineering",
+"اللغة الصينية وآدابها": "Chinese Language and Literature",
+"القانون (Common Law)": "Law (Common Law)",
+"تدريس تكنولوجيا الحاسوب والتعليم": "Computer Education and Instructional Technology",
+"تعليم الطفولة المبكرة": "Early Childhood Education",
+"إدارة الرعاية الصحية": "Healthcare Management",
+"التأمين والعلوم الاكتوارية": "Insurance and Actuarial Science",
+"قيادة السفن (ربان وسطح)": "Ship Navigation (deck officer)",
+"هندسة إدارة آلات السفن": "Marine Machinery Management Engineering",
+"العلاج الوظيفي": "Occupational Therapy",
+"الفنون الأدائية (الرقص)": "Performing Arts (Dance)",
+"إدارة البترول والغاز": "Petroleum and Gas Management",
+"الطيران (Pilotage)": "Pilotage",
+"الفنون التشكيلية": "Plastic Arts",
+"إدارة الترفيه": "Recreation Management",
+"إدارة الإنقاذ والكوارث": "Rescue and Disaster Management",
+"الإدارة الرياضية": "Sports Management",
+"العلوم السياسية والعلاقات الدولية": "Political Science and International Relations",
+"التجارة والأعمال الدولية": "International Trade and Business",
+"التجارة الدولية": "International Trade",
+"القبالة": "Midwifery",
+"سنة لغة تركية": "Turkish language year"
+};
+const RQE={img:'Biology 75% and Chemistry 75%',med:'Biology 70% and Chemistry 70%',civ:'Mathematics 65% and Physics 65%',sur:'Mathematics 50% and Physics 50%',elm:'Mathematics 75% and Physics 75%',cs:'Science track: Mathematics 50% and Physics 50%. Arts track: Mathematics 50% and Geography 50%',lit:'Mathematics 50% and Geography 50%',x:'Confirmed by the Yosra team'};
+/* ماجستير تركيا، جامعة كلس 7 ديسمبر: [عربي, إنجليزي, المجال]. الرسوم بالدولار */
+const MA=[
+["اللغة العربية وآدابها","Arabic Language and Literature","إدارة وأدبي"],
+["الجغرافيا","Geography","إدارة وأدبي"],
+["الفلسفة","Philosophy","إدارة وأدبي"],
+["الاقتصاد","Economics","إدارة وأدبي"],
+["إدارة الأعمال","Business Administration","إدارة وأدبي"],
+["دراسات الشرق الأوسط والهجرة","Middle East and Migration Studies","إدارة وأدبي"],
+["التاريخ","History","إدارة وأدبي"],
+["اللغة التركية وآدابها","Turkish Language and Literature","إدارة وأدبي"],
+["علم الاجتماع","Sociology","إدارة وأدبي"],
+["العلوم الإسلامية الأساسية","Basic Islamic Sciences","علوم إسلامية"],
+["التفسير","Tafsir (Quranic Exegesis)","علوم إسلامية"],
+["الفلسفة والعلوم الدينية","Philosophy and Religious Sciences","علوم إسلامية"],
+["التاريخ والفنون الإسلامية","Islamic History and Arts","علوم إسلامية"],
+["المناهج وطرق التدريس","Curriculum and Instruction","تربية"],
+["الإدارة التربوية","Educational Administration","تربية"],
+["تعليم الدراسات الاجتماعية","Social Studies Education","تربية"],
+["تعليم اللغة التركية","Turkish Language Education","تربية"],
+["تعليم رياض الأطفال","Preschool Education","تربية"],
+["تعليم المرحلة الابتدائية","Primary Education","تربية"],
+["تعليم الرياضيات","Mathematics Education","تربية"],
+["تعليم العلوم","Science Education","تربية"],
+["التدريب الرياضي","Sports Coaching","رياضة"],
+["التربية البدنية والرياضة","Physical Education and Sports","رياضة"],
+["البستنة والمحاصيل","Horticulture and Field Crops","علوم"],
+["الفيزياء","Physics","علوم"],
+["الكيمياء","Chemistry","علوم"],
+["الرياضيات","Mathematics","علوم"],
+["الأحياء الجزيئية وعلم الوراثة","Molecular Biology and Genetics","علوم"],
+["الهندسة الكهربائية والإلكترونية","Electrical and Electronic Engineering","هندسة"],
+["الإدارة الصحية","Health Management","صحة"],
+["الصحة والسلامة المهنية","Occupational Health and Safety","صحة"]
+];
+const RQ={img:'الأحياء 75٪ والكيمياء 75٪',med:'الأحياء 70٪ والكيمياء 70٪',civ:'الرياضيات 65٪ والفيزياء 65٪',sur:'الرياضيات 50٪ والفيزياء 50٪',elm:'الرياضيات 75٪ والفيزياء 75٪',cs:'علمي: الرياضيات 50٪ والفيزياء 50٪. أدبي: الرياضيات 50٪ والجغرافيا 50٪',lit:'الرياضيات 50٪ والجغرافيا 50٪',x:'يؤكدها لك فريق يسرا'};
+const LV={b:['بكالوريوس','Bachelor'],d:['دبلوم','Diploma'],m:['ماجستير','Master']},lv=k=>X(...LV[k]);
+const M=[...CY.map(r=>({c:'cyprus',l:r[1]==='دبلوم سنتان'?'d':'b',a:r[0],e:EN[r[0]],f:r[1],o:r[3].map(o=>({u:o[0],y:r[2],p:o[1],d1:o[2],d2:o[3]})),n:r[4]})),
+...TR.map(r=>({c:'turkey',l:'',z:'trlang',a:r[0],e:EN[r[0]],f:r[1],y:r[2],o:[],n:''})),
+...MA.map(r=>({c:'turkey',l:'m',y:2,a:r[0],e:r[1],f:r[2],o:[{u:'kilis',p:700,max:900}],n:''})),
+...RW.map(r=>({c:'rwanda',l:'b',a:r[0],e:r[1],f:r[2],q:r[3],o:r[4].map(o=>({u:o[0],y:o[1],p:o[2]})),n:''}))];
+const FO=['طبي','صحة','هندسة','حاسوب وتقنية','إدارة وأدبي','عمارة وتصميم','إعلام وتقنية','طيران وبحرية','علوم','تربية','علوم إسلامية','رياضة','دبلوم سنتان','لغة'],CO=['cyprus','turkey','rwanda'];
+const FE={'طبي':'Medical','صحة':'Health','هندسة':'Engineering','حاسوب وتقنية':'Computing','إدارة وأدبي':'Business and humanities','عمارة وتصميم':'Architecture and design','إعلام وتقنية':'Media and technology','طيران وبحرية':'Aviation and maritime','دبلوم سنتان':'Two-year diploma','لغة':'Language','علوم':'Sciences','تربية':'Education','علوم إسلامية':'Islamic studies','رياضة':'Sports'},fn=f=>X(f,FE[f]);
+const INFO={cyprus:[['المستندات المطلوبة',['صورة الشهادة الثانوية، من عام 2022 فما فوق.','صورة جواز السفر.','الاسم بالإنجليزية مطابقًا تمامًا للاسم في الجواز.','التخصص والجامعة التي ترغب فيهما.','العمر لا يتجاوز 25 سنة.']],
+['خطوات القبول والسفر',['بعد استلام مستنداتك نستخرج لك قبولًا مبدئيًا <b>مجانيًا</b> من الجامعة، خلال أسبوعين تقريبًا.','بعد صدور القبول المبدئي تسدد القسط الأول، وتختلف قيمته حسب الجامعة والتخصص.','يصدر القبول النهائي.','تجهّز <b>2,000 دولار أمريكي</b> نقدًا خاصة بك، فقد تُسأل في المطار عن المبلغ الذي تحمله.','تجهّز ثمن تذكرة الطيران بشكل منفصل.','تسافر وتلتحق بالجامعة. بداية الدراسة أول فبراير 2027 (شهر 2).'],1],
+['ما تشمله الرسوم',['الرسوم باليورو للسنة الواحدة، للعام الدراسي 2026 - 2027.','المواصلات من وإلى الجامعة طوال العام الدراسي.','الشرق الأدنى: تشمل ضريبة 5% ورسوم الطالب وتأمين 50 يورو.','قبرص الدولية: حسب منحة 75%.','أيدن: البرامج المدرّسة بالإنجليزية فقط. السعر 1,500 يورو سنويًا، أو «عرض الـ500»: 2,500 يورو للسنة الأولى، ثم 500 يورو لكل سنة بعدها.','كيرينيا: حسب منحة 50%، ولا تشمل ضريبة 5% ورسوم التسجيل 105 يورو (مرة واحدة) ورسوم خدمات الطالب 200 يورو سنويًا والتأمين الصحي 50 يورو.','الجامعة الأمريكية (جيرنه الأمريكية GAU): حسب منحة 80%.','لا تشمل سنة اللغة الإنجليزية التحضيرية في الشرق الأدنى (1,595 يورو للفصل)، ولا في كيرينيا (3,225 يورو، و3,500 يورو لطلاب هندسة الطيران والطيران المدني).']],
+['السفر والدفع',['السفر إلى قبرص الشمالية بدون تأشيرة.','تُدفع الرسوم في حساب الجامعة الموجود في خطاب القبول، أو عن طريقنا عبر بنكك.','تُقبل الشهادات السودانية والمصرية والعربية والأجنبية.']],
+['السكن والإعاشة',['المعيشة: من 200 دولار شهريًا فما فوق حسب صرف الطالب.','الغرفة المنفردة: من 250 دولارًا شهريًا تقريبًا.','الغرفة المشتركة: نصف سعر المنفردة تقريبًا.','يُضاف الطلاب إلى قروب واتساب خاص بالسكن لاختيار الشقق والغرف.']]],
+turkey:[['رسوم الماجستير (جامعة كلس 7 ديسمبر)',['رسوم القبول: 600 دولار، تُدفع مع التقديم.','كورس اللغة التركية إجباري: 5 مستويات، وسعر المستوى 250 دولارًا.','يُدفع أول مستوى مع التقديم، فيكون المطلوب عند التقديم <b>850 دولارًا</b>.','المستويات الأربعة الباقية تُدفع في تركيا، مستوى بمستوى.','رسوم السنة الدراسية: من 700 إلى 900 دولار حسب التخصص، تُدفع على قسطين خلال السنة بعد الانتهاء من كورس اللغة.','مدة الماجستير: سنتان، بعد الانتهاء من كورس اللغة.','لغة الدراسة: التركية.']],
+['متطلبات الماجستير',['الشهادة الثانوية.','الشهادة الجامعية.','صورة جواز السفر.','اسم الأم كاملًا باللغة الإنجليزية.','رسوم القبول 600 دولار ورسوم أول مستوى 250 دولارًا.']],
+['خطوات الماجستير',['ترسل المستندات وتدفع 850 دولارًا.','تستلم القبول والإيصالات.','تقدّم بنفسك على التأشيرة من داخل السفارة التركية.','تسافر وتدرس مستويات اللغة التركية.','تبدأ دراسة التخصص بعد الانتهاء من كورس اللغة.'],1],
+['التأشيرة',['يقدّم الطالب على التأشيرة بنفسه في السفارة التركية، وليس المكتب.','التقديم يكون بعد استلام القبول والإيصالات، والقرار للسفارة.']],
+['سنة لغة تركية: الرسوم',['رسوم التقديم: 950 دولارًا.','رسوم أول مستوى: من 200 إلى 250 دولارًا.','المطلوب مع التقديم: <b>من 1,150 إلى 1,200 دولار</b>.','الدراسة 5 مستويات، والمستويات الأربعة الباقية تُدفع في تركيا، مستوى بمستوى.','الجامعة غير محددة، وتكون حسب مكان القبول.']],
+['سنة لغة تركية: المتطلبات',['شهادة ثانوية أو دبلوم أو شهادة جامعية، وتُقبل الشهادات القديمة.','صورة من جواز السفر.','اسم الأم كاملًا باللغة الإنجليزية.','متاحة لكل الأعمار.','المقاعد محدودة للجنسية السودانية.','سنة اللغة وحدها ليست قبولًا في تخصص جامعي.']]],
+rwanda:[['الرسوم',['الرسوم بالدولار الأمريكي للسنة الواحدة، حسب قائمة 2024 - 2025.','لا تشمل السكن والتسجيل والمعيشة.']],
+['ما الذي يحق لك دراسته؟',['علمي أحياء: التخصصات الطبية والهندسية والأدبية.','علمي هندسي وحاسوب: التخصصات الهندسية وعلوم الحاسوب والأدبية.','أدبي: التخصصات الأدبية وعلوم الحاسوب.']],
+['نسب القبول',['الأشعة: الأحياء والكيمياء 75٪.','الصيدلة والمختبرات والتخدير والتمريض: الأحياء والكيمياء 70٪.','الهندسة المدنية وهندسة المياه: الرياضيات والفيزياء 65٪.','المساحة والعمارة: الرياضيات والفيزياء 50٪.','الكهرباء والميكانيكا: الرياضيات والفيزياء 75٪.']],
+['التأشيرة',['اسأل السفارة عن متطلبات الدخول حسب جنسيتك.','إجراءات التأشيرة مسؤولية الطالب.']]]};
+const INFE={cyprus:[['Documents you need',['A photo of your secondary school certificate, issued in 2022 or later.','A photo of your passport.','Your name in English, exactly as written in your passport.','The specialty and university you want.','You must be no older than 25.']],
+['Admission and travel steps',['Once we have your documents, we get you a <b>free</b> preliminary acceptance from the university, in about two weeks.','After the preliminary acceptance you pay the first installment. The amount depends on the university and specialty.','The final acceptance is issued.','Prepare <b>2,000 US dollars</b> of your own in cash, as you may be asked at the airport how much you are carrying.','Prepare the cost of your flight ticket separately.','You travel and join the university. Classes start in early February 2027.'],1],
+['What the fees cover',['Fees are in euros per year, for the 2026 - 2027 academic year.','Transport to and from the university all academic year.','Near East: includes 5% tax, student fees and 50 euros insurance.','Cyprus International: based on a 75% scholarship.','Aydin: English-taught programs only. The price is 1,500 euros per year, or the 500 Offer: 2,500 euros for the first year, then 500 euros for each year after.','Kyrenia: based on a 50% scholarship. Does not include 5% tax, the 105 euro registration fee (once), the 200 euro yearly student services fee or the 50 euro health insurance.','Girne American University (GAU): based on an 80% scholarship.','Does not include the English preparatory year at Near East (1,595 euros per semester) or Kyrenia (3,225 euros, or 3,500 euros for aviation engineering and civil aviation students).']],
+['Travel and payment',['No visa is needed to travel to Northern Cyprus.','You pay the fees into the university account shown in your acceptance letter, or through us by Bankak.','Sudanese, Egyptian, Arab and other foreign certificates are accepted.']],
+['Housing and living',['Living costs: from 200 dollars a month, depending on your spending.','Single room: from about 250 dollars a month.','Shared room: about half the price of a single room.','Students join a WhatsApp housing group to choose apartments and rooms.']]],
+turkey:[["Master's fees (Kilis 7 Aralik University)",['Admission fee: 600 dollars, paid with your application.','The Turkish language course is compulsory: 5 levels at 250 dollars each.','The first level is paid with your application, so you pay <b>850 dollars</b> when you apply.','The other four levels are paid in Turkey, one level at a time.','Tuition: 700 to 900 dollars per year depending on the specialty, paid in two installments during the year, after you finish the language course.',"The Master's takes two years, after the language course.",'Language of study: Turkish.']],
+["Master's requirements",['Secondary school certificate.','University degree certificate.','A photo of your passport.',"Your mother's full name in English.",'The 600 dollar admission fee and 250 dollars for the first language level.']],
+["Master's steps",['Send your documents and pay 850 dollars.','Receive your acceptance and receipts.','Apply for the visa yourself at the Turkish embassy.','Travel and study the Turkish language levels.','Start your specialty after finishing the language course.'],1],
+['Visa',['The student applies for the visa in person at the Turkish embassy, not our office.','You apply after receiving the acceptance and receipts, and the embassy decides.']],
+['Turkish language year: fees',['Application fee: 950 dollars.','First level: 200 to 250 dollars.','You pay <b>1,150 to 1,200 dollars</b> with your application.','The course has 5 levels. The other four are paid in Turkey, one level at a time.','The university is not fixed: it depends on where you are accepted.']],
+['Turkish language year: requirements',['A secondary school, diploma or university certificate. Older certificates are accepted.','A photo of your passport.',"Your mother's full name in English.",'Open to all ages.','Seats are limited for Sudanese nationals.','The language year alone is not admission to a university program.']]],
+rwanda:[['Fees',['Fees are in US dollars per year, from the 2024 - 2025 list.','Housing, registration and living costs are not included.']],
+['What can you study?',['Science track (biology): medical, engineering and arts specialties.','Science track (engineering and computing): engineering, computing and arts specialties.','Arts track: arts specialties and computing.']],
+['Admission grades',['Medical imaging: Biology and Chemistry 75%.','Pharmacy, laboratory sciences, anesthesia and nursing: Biology and Chemistry 70%.','Civil and water engineering: Mathematics and Physics 65%.','Surveying and architecture: Mathematics and Physics 50%.','Electrical and mechanical engineering: Mathematics and Physics 75%.']],
+['Visa',['Ask the embassy about entry requirements for your nationality.','Visa procedures are the student\'s responsibility.']]]};
+const TE={jl:'Turkish language year',oo:'Show open to apply only',lv:'Level',lq:'Specialty',go:'Search',h1:'Find your specialty',sub:'Choose a country, then type a specialty to see universities, duration and fees.',jp:'Application and travel steps',cyprus:'Cyprus',turkey:'Turkey',rwanda:'Rwanda',lf:'Field',lu:'University',ls:'Sort by',s1:'Lowest fees',s2:'Name',all:'Show all countries',more:'Show more',bf:'Before you apply',rd:'Ready to apply?',rp:'Fill in all the details in the application form.',rf:'Fill in the application form',co:'Yosra International Services',wl:'WhatsApp',tt:'TikTok',ig:'Instagram',fb:'Facebook',fn:'Fees may change. The Yosra team confirms the final fees before you pay.',wb:'Contact us on WhatsApp'},TA={};
+document.querySelectorAll('[data-t]').forEach(e=>TA[e.dataset.t]=e.textContent);
+const key=(m,u)=>u+'|'+m.l+'|'+m.a,shut=(m,u)=>CL.has(u)||CL.has(key(m,u)),us1=m=>m.o.length?m.o.map(o=>o.u):[m.z],open1=m=>us1(m).some(u=>(!S.u||u===S.u)&&!shut(m,u));
+const badge=c=>`<span class="bd${c?' x':''}">${c?X('امتلأت المقاعد','Seats full'):X('متاح للتقديم','Open to apply')}</span>`;
+const $=i=>document.getElementById(i),S={c:'all',q:'',f:'',u:'',s:'0',m:24,i:'cyprus',l:'ar',v:'',o:false};
+const nm=s=>s.toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const yr=y=>!y?'':X(y===1?'سنة':y===2?'سنتان':y+' سنوات',y+(y===1?' year':' years'));
+const cur=(c,v)=>v.toLocaleString('en')+(c==='cyprus'?X(' يورو',' euros'):X(' دولار',' dollars'));
+const many=k=>X(k===1?'تخصص واحد':k===2?'تخصصان':k+(k%100>=3&&k%100<=10?' تخصصات':k%100>10?' تخصصًا':' تخصص'),k+(k===1?' specialty':' specialties'));
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const offer=a=>`<div class="of"><b>${X('عرض الـ500','The 500 Offer')}</b><p>${X('السنة الأولى 2,500 يورو، وكل سنة بعدها <strong>500 يورو فقط</strong>.','First year 2,500 euros, then <strong>only 500 euros</strong> for each year after.')}</p><p>${X('المجموع في 4 سنوات 4,000 يورو بدل 6,000.','Total over 4 years: 4,000 euros instead of 6,000.')}</p><a href="${wa(a+X('، بنظام عرض الـ500: السنة الأولى 2,500 يورو، ثم 500 يورو لكل سنة.',', with the 500 Offer: first year 2,500 euros, then 500 euros per year.'))}" target="_blank" rel="noopener">${X('اطلب العرض','Get the offer')}</a></div>`;
+function card(m){
+ const os=m.o.filter(o=>!S.u||o.u===S.u).sort((a,b)=>shut(m,a.u)-shut(m,b.u)||a.p-b.p),y=m.y||(m.c==='cyprus'&&os[0].y),c=cn(m.c),n=X(m.a,m.e),sep=X('، ',', ');
+ const ask=X('السلام عليكم، أرغب في دراسة '+(m.l==='m'?'ماجستير ':'')+m.a+' في '+c,'Hello, I would like to study '+(m.l==='m'?'a Master in ':'')+m.e+' ('+m.a+') in '+c);
+ const price=o=>o.max?X('من '+o.p+' إلى '+o.max+' دولار',o.p+' to '+o.max+' dollars'):cur(m.c,o.p);
+ const fee=o=>m.l==='m'?X('رسوم السنة، على قسطين','Per year, in two installments'):m.c==='rwanda'?yr(o.y)+X('، الرسوم سنويًا',', fees per year'):X('سنويًا','Per year')+(o.d1?X('، الدفعة الأولى ',', first installment ')+cur(m.c,o.d1):'')+(o.u==='kyr'?X('، وعند الوصول ضريبة 5% و335 يورو',', on arrival 5% tax and 335 euros'):o.d2?X('، وعند الوصول ',', on arrival ')+cur(m.c,o.d2):'');
+ return `<article class="k"><div class="t"><h3>${n}${m.l==='m'?` <span class="lv">${lv('m')}</span>`:''}</h3>${L==='ar'?`<small><bdi dir="ltr">${m.e}</bdi></small>`:''}<small>${c+sep+fn(m.f)+(y?sep+yr(y):'')}</small></div>`+
+ os.map(o=>`<div class="u${shut(m,o.u)?' shut':''}"><strong>${un(o.u)}<br>${badge(shut(m,o.u))}</strong><span class="p">${price(o)}</span><span class="d">${fee(o)}</span>${shut(m,o.u)?'':`<a href="${wa(ask+sep+un(o.u)+X('. الرسوم في الصفحة: ','. Fees on the page: ')+price(o)+X(' سنويًا.',' per year.'))}" target="_blank" rel="noopener" aria-label="${X('قدّم على ','Apply for ')+n+X(' في ',' at ')+un(o.u)}">${X('قدّم','Apply')}</a>`}</div>`+(o.u==='aydin'&&!shut(m,o.u)?offer(ask+sep+un(o.u)):'')).join('')+
+ (m.l==='m'&&open1(m)?`<p class="r">${X('مع التقديم: <b>850 دولارًا</b> (رسوم القبول 600 + أول مستوى لغة 250)','With your application: <b>850 dollars</b> (admission 600 + first language level 250)')}</p><p class="r">${X('لغة الدراسة: <b>التركية</b>، مع كورس لغة إجباري من 5 مستويات','Taught in <b>Turkish</b>, with a compulsory 5-level language course')}</p>`:'')+
+ (m.q?`<p class="r">${X('نسبة القبول: ','Admission grades: ')}<b>${X(RQ,RQE)[m.q]}</b></p>`:'')+(m.n?`<p class="r">${X(m.n,'Kyrenia: plus flight training fees of 35,000 euros.')}</p>`:'')+
+ (m.o.length?'':`<p style="margin-bottom:10px">${badge(shut(m,m.z))}</p>`+(shut(m,m.z)?'':`<div class="u"><strong>${X('مع التقديم','With your application')}</strong><span class="p">${X('من 1,150 إلى 1,200 دولار','1,150 to 1,200 dollars')}</span><span class="d" style="grid-column:1/-1">${X('رسوم التقديم 950 + أول مستوى من 200 إلى 250 دولارًا','Application fee 950 + first level 200 to 250 dollars')}</span></div><p class="r">${X('5 مستويات، والأربعة الباقية تُدفع في تركيا <b>مستوى بمستوى</b>.','5 levels. The other four are paid in Turkey, <b>one level at a time</b>.')}</p><p class="r">${X('الجامعة غير محددة، وتكون <b>حسب مكان القبول</b>.','The university is not fixed: it <b>depends on where you are accepted</b>.')}</p><p class="r">${X('<b>لكل الأعمار</b>، وتُقبل <b>الشهادات القديمة</b>.','<b>All ages</b> welcome, and <b>older certificates</b> are accepted.')}</p><p class="r" style="margin-bottom:10px">${X('المقاعد محدودة للجنسية السودانية.','Seats are limited for Sudanese nationals.')}</p><a class="ask" href="${wa(ask+X('. أرجو إرسال خطوات التقديم.','. Please send me the application steps.'))}" target="_blank" rel="noopener">${X('قدّم','Apply')}</a>`))+'</article>'}
+function opts(el,first,list,val){el.innerHTML=`<option value="">${first}</option>`+list.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');el.value=val}
+function lang(){
+ L=S.l;const h=document.documentElement;h.lang=L;h.dir=X('rtl','ltr');h.className=L;document.title=X('ابحث عن تخصصك | يسرا للدراسة في الخارج','Find your specialty | Yosra International Services');
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=X(TA,TE)[e.dataset.t]);
+ $('q').placeholder=X('تمريض، هندسة، قانون','Nursing, law');$('q').setAttribute('aria-label',X('ابحث عن تخصص أو جامعة','Search for a specialty or university'));
+ $('cs').setAttribute('aria-label',X('الدولة','Country'));$('tb').setAttribute('aria-label',X('معلومات الدولة','Country information'));
+ $('wa').href=wa(X('السلام عليكم، أحتاج مساعدة في اختيار التخصص والجامعة.','Hello, I need help choosing a specialty and university.'));
+ document.querySelectorAll('#lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));draw()}
+function draw(){
+ const inC=M.filter(m=>S.c==='all'||m.c===S.c),fs=FO.filter(f=>inC.some(m=>m.f===f&&(!S.v||m.l===S.v))),us=S.c==='all'?[...UC.cyprus,...UC.turkey,...UC.rwanda]:UC[S.c],ls=Object.keys(LV).filter(k=>inC.some(m=>m.l===k));
+ if(!ls.includes(S.v))S.v='';if(!fs.includes(S.f))S.f='';if(!us.includes(S.u))S.u='';
+ opts($('f'),X('كل المجالات','All fields'),fs.map(f=>[f,fn(f)]),S.f);opts($('v'),X('كل المراحل','All levels'),ls.map(k=>[k,lv(k)]),S.v);opts($('u'),us.length?X('كل الجامعات','All universities'):X('حسب التخصص','By specialty'),us.map(u=>[u,un(u)]),S.u);$('u').disabled=!us.length;$('s').value=S.s;$('o').checked=S.o;
+ const ws=nm(S.q).split(/\s+/).filter(Boolean),lo=m=>{const p=m.o.filter(o=>!S.u||o.u===S.u).map(o=>o.p*(m.c==='cyprus'?1.15:1));return p.length?Math.min(...p):1e9};
+ const r=inC.filter(m=>{if(S.v&&m.l!==S.v||S.f&&m.f!==S.f||S.u&&!m.o.some(o=>o.u===S.u))return false;const h=nm([m.a,m.e,m.f,FE[m.f],...(LV[m.l]||[]),CNA[m.c],CNE[m.c],...m.o.map(o=>UN[o.u]+' '+UNE[o.u]+' '+o.u)].join(' '));return ws.every(w=>h.includes(w))});
+ const ro=r.filter(m=>!S.o||open1(m));r.length=0;r.push(...ro);
+ r.sort((a,b)=>open1(b)-open1(a)||(S.c==='turkey'&&(b.f==='لغة')-(a.f==='لغة'))||(S.s==='1'?lo(a)-lo(b):S.s==='2'?X(a.a,a.e).localeCompare(X(b.a,b.e),L):FO.indexOf(a.f)-FO.indexOf(b.f)||(a.l==='m')-(b.l==='m')||CO.indexOf(a.c)-CO.indexOf(b.c)));
+ const cs=CO.filter(c=>r.some(m=>m.c===c)).map(cn);$('n').textContent=r.length?many(r.length)+X(' في ',' in ')+(L==='en'&&cs.length===3?cs[0]+', '+cs[1]+' and '+cs[2]:cs.join(X(' و',' and '))):X('لا توجد نتائج','No results');
+ $('l').innerHTML=r.slice(0,S.m).map(card).join('')||'<div class="none">'+X('جرّب كلمة أخرى، أو اسألنا عبر واتساب.','Try another word, or ask us on WhatsApp.')+'</div>';
+ $('more').hidden=r.length<=S.m;$('more').style.display=r.length<=S.m?'none':'block';$('all').hidden=S.c==='all';
+ document.querySelectorAll('#cs button').forEach(b=>{const on=b.dataset.c===S.c;b.setAttribute('aria-pressed',on)});
+ document.querySelectorAll('#tb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.i));
+ $('ff').href='apply.html#'+S.i;
+ $('in').innerHTML=X(INFO,INFE)[S.i].map(([t,l,o])=>`<section><h3>${t}</h3><${o?'ol':'ul'}>${l.map(x=>`<li>${x}</li>`).join('')}</${o?'ol':'ul'}></section>`).join('');
 }
-function data(){
-  const t=id=>$(id).value.trim();
-  return{c:val('c'),u:$('uni').value,d:val('d'),m:t('major')||val('m'),name:t('name'),nat:t('nat'),res:t('res'),phone:t('phone'),cert:t('cert'),s:[...document.querySelectorAll('input[name="s"]:checked')].map(x=>x.value),note:t('note')};
+function pick(c,hash){S.c=c;S.m=24;if(c!=='all')S.i=c;draw();if(hash)try{history.replaceState(null,'',c==='all'?'#all':'#'+c)}catch(e){}}
+$('cs').onclick=e=>{const b=e.target.closest('button');if(b)pick(S.c===b.dataset.c?'all':b.dataset.c,1)};
+$('all').onclick=()=>pick('all',1);$('tb').onclick=e=>{const b=e.target.closest('button');if(b){S.i=b.dataset.c;draw()}};
+const to=i=>$(i).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('jp').onclick=()=>to('info');$('jl').onclick=()=>{S.q='';$('q').value='';S.v=S.f=S.u='';S.s='0';S.o=false;pick('turkey',1);to('res')};$('go').onclick=()=>to('res');$('q').onkeydown=e=>{if(e.key==='Enter'){e.target.blur();to('res')}};
+$('q').oninput=e=>{S.q=e.target.value;S.m=24;draw()};
+$('o').onchange=e=>{S.o=e.target.checked;S.m=24;draw()};
+for(const k of['v','f','u','s'])$(k).onchange=e=>{S[k]=e.target.value;S.m=24;draw()};
+$('more').onclick=()=>{S.m+=24;draw()};
+$('lg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.l=b.dataset.l;try{localStorage.setItem('yosra-lang',S.l)}catch(e){}lang()};
+const fromHash=()=>{const h=location.hash.slice(1);if(CNA[h]||h==='all')pick(h);else if(h==='en'||h==='ar'){S.l=h;lang()}};addEventListener('hashchange',fromHash);
+const start=d=>{try{S.l=localStorage.getItem('yosra-lang')==='en'?'en':'ar'}catch(e){}Object.assign(S,d||{});$('q').value=S.q;lang();fromHash()};start();
+/* حالة المقاعد: تُقرأ من قاعدة البيانات، ولو تعذّر الاتصال تُستخدم آخر حالة محفوظة في الجهاز */
+const put=l=>{CL.clear();l.forEach(k=>CL.add(k));draw()};
+try{const c=JSON.parse(localStorage.getItem('yosra-seats')||'null');if(Array.isArray(c))put(c)}catch(e){}
+const C=window.YOSRA||{};
+if(C.project&&C.key)fetch(`https://firestore.googleapis.com/v1/projects/${C.project}/databases/(default)/documents/site/seats?key=${C.key}`).then(x=>x.status===404?{}:x.ok?x.json():Promise.reject()).then(d=>{const l=(d.fields?.closed?.arrayValue?.values||[]).map(v=>v.stringValue);put(l);try{localStorage.setItem('yosra-seats',JSON.stringify(l))}catch(e){}}).catch(()=>{});
 }
-function text(x){
-  const L=['🎓 طلب تقديم جديد — يسرا للدراسة في الخارج',''];
-  L.push('👤 الاسم: '+(x.name||'—'));
-  L.push('🌍 الجنسية: '+(x.nat||'—')+(x.res?' | الإقامة: '+x.res:''));
-  L.push('📱 واتساب: '+(x.phone||'—'));
-  if(x.cert)L.push('📄 الشهادة: '+x.cert);
-  L.push('');
-  L.push('✈️ الدولة: '+(x.c||'—'));
-  if(x.c&&x.c!=='لم أحدد بعد')L.push('🏛️ الجامعة: '+x.u);
-  L.push('🎓 الدرجة: '+(x.d||'—'));
-  L.push('📚 التخصص: '+(x.m||'لم يحدد'));
-  if(x.s.length)L.push('🧾 الخدمات: '+x.s.join('، '));
-  if(x.note)L.push('','📝 ملاحظات: '+x.note);
-  L.push('','📎 المستندات: الجواز '+(F.pass?'✅':'❌')+' | الشهادة الثانوية '+(F.cert?'✅':'❌'));
-  if(F.pass||F.cert)L.push('(المستندات مرفقة في هذه المحادثة)');
-  return L.join('\n');
-}
-function render(){
-  const x=data(),t=text(x);
-  $('preview').innerHTML=esc(t).replace(/—/g,'<span class="ph">—</span>');
-  $('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-}
-function check(){
-  const x=data(),miss=[];
-  [['name','الاسم'],['nat','الجنسية'],['phone','رقم الواتساب']].forEach(([id,l])=>{const b=!x[id];$(id).classList.toggle('bad',b);if(b)miss.push(l)});
-  if(!x.c)miss.unshift('الدولة');
-  if(!x.d)miss.push('الدرجة العلمية');
-  $('up-pass').classList.toggle('bad',!F.pass);$('up-cert').classList.toggle('bad',!F.cert);
-  if(!F.pass)miss.push('صورة الجواز');
-  if(!F.cert)miss.push('الشهادة الثانوية');
-  return miss;
-}
-function setFile(k,file){
-  const box=$('up-'+k),ic=box.querySelector('.ic'),sm=box.querySelector('small');
-  if(URLS[k]){URL.revokeObjectURL(URLS[k]);delete URLS[k]}
-  F[k]=file||null;
-  if(!ic.dataset.svg)ic.dataset.svg=ic.innerHTML;
-  if(file){
-    box.classList.add('ok');box.classList.remove('bad');
-    sm.textContent='✓ '+file.name;
-    if(file.type.startsWith('image/')){URLS[k]=URL.createObjectURL(file);ic.innerHTML='<img alt="">';ic.firstChild.src=URLS[k]}
-    else ic.innerHTML=ic.dataset.svg;
-  }else{
-    box.classList.remove('ok');sm.textContent='صورة أو PDF';ic.innerHTML=ic.dataset.svg;$('f-'+k).value='';
-  }
-  render();
-}
-['pass','cert'].forEach(k=>{
-  $('f-'+k).addEventListener('change',e=>setFile(k,e.target.files[0]));
-  $('up-'+k).querySelector('.x').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setFile(k,null)});
-});
-const form=$('f');
-form.addEventListener('input',e=>{
-  if(e.target.name==='c')fillUni();
-  if(e.target.name==='m')$('major').value='';
-  if(e.target.id==='major'&&e.target.value){const r=document.querySelector('input[name="m"]:checked');if(r)r.checked=false}
-  if(e.target.classList.contains('bad')&&e.target.value.trim())e.target.classList.remove('bad');
-  $('msg').textContent='';$('msg').className='msg';
-  render();
-});
-form.addEventListener('submit',e=>e.preventDefault());
-form.addEventListener('change',render);
-$('txtlink').addEventListener('click',()=>{render();$('txtlink').href=$('send').href});
-form.addEventListener('keyup',render);
-form.addEventListener('compositionend',render);
-$('send').addEventListener('click',e=>{
-  render();
-  const miss=check();
-  if(miss.length||data().name.length<3){if(!miss.length){miss.push('الاسم كاملاً');$('name').classList.add('bad')}e.preventDefault();$('msg').textContent='أكمل من فضلك: '+miss.join('، ');$('msg').className='msg e';const f=document.querySelector('.bad');if(f){f.scrollIntoView({block:'center',behavior:'smooth'});if(f.focus)f.focus()}return}
-  const files=[F.pass,F.cert].filter(Boolean);
-  try{
-    if(navigator.canShare&&navigator.canShare({files})){
-      e.preventDefault();
-      navigator.share({files,text:text(data()),title:'طلب تقديم — يسرا'}).then(()=>{$('msg').textContent='تم إرسال طلبك مع المستندات، سيتواصل معك فريق يسرا قريباً.';$('msg').className='msg';$('chk').hidden=false}).catch(err=>{if(err&&err.name==='AbortError'){$('msg').textContent='لم يكتمل الإرسال، اضغط الزر مرة أخرى واختر واتساب ثم محادثة يسرا.';$('msg').className='msg e'}else{$('last').hidden=false;location.href=$('send').href}});
-      return;
-    }
-  }catch(err){}
-  $('last').hidden=false;
-  $('msg').textContent='';$('msg').className='msg';
-});
-$('copy').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(text(data()));$('msg').textContent='تم نسخ النص، الصقه في محادثة واتساب مع يسرا.'}
-  catch(err){$('msg').textContent='تعذّر النسخ، يمكنك تحديد النص من المعاينة ونسخه.'}
-  $('msg').className='msg';
-});
-{const r=document.querySelector('input[name="c"]');if(r)r.checked=true}
-fillUni();render();
-}
-</script>
-</body>
-</html>
+</script></body></html>
