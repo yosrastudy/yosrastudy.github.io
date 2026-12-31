@@ -212,7 +212,7 @@ const val=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||'
 const cur=()=>C.find(x=>x.n===val('c'))||C[0];
 const isDeg=()=>['turkey','india'].includes(cur().k)&&val('d')==='ماجستير',isLang=()=>val('d')===LG;
 function fillMaj(){
-  const l=isLang()?[]:(cur().m[val('d')]||(cur().k==='cyprus'?M:Object.values(cur().m).flat()));
+  const l=isLang()?[]:(cur().m[val('d')]||(cur().k==='cyprus'?M:[...new Set(Object.values(cur().m).flat())]));
   $('majors').innerHTML=l.map(m=>chip('m',m,'radio')).join('');
   $('mj').hidden=isLang();$('uni').disabled=isLang();
   if(isLang()){$('major').value='';$('uni').selectedIndex=0}
