@@ -644,4 +644,4 @@ try{const c=JSON.parse(localStorage.getItem('yosra-seats')||'null');if(Array.isA
 const C=window.YOSRA||{};
 if(C.project&&C.key)fetch(`https://firestore.googleapis.com/v1/projects/${C.project}/databases/(default)/documents/site/seats?key=${C.key}`).then(x=>x.status===404?{}:x.ok?x.json():Promise.reject()).then(d=>{const l=(d.fields?.closed?.arrayValue?.values||[]).map(v=>v.stringValue);put(l);try{localStorage.setItem('yosra-seats',JSON.stringify(l))}catch(e){}}).catch(()=>{});
 }
-</script></body></html>
+</script><script src="visits.js" defer></script></body></html>
