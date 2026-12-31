@@ -73,6 +73,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .ck:has(input:checked){border-color:var(--gold)}
 .ups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .up[hidden]{display:none}
+.wn{display:grid;gap:8px}.wn bdi{color:var(--mut)}.wn .ck:has(input:checked){background:#fbe1e6}#wnb.bad .ck{border-color:var(--err)}
+.send.two{background:#fff;color:var(--wa);border:2px solid var(--wa)}
 @media(max-width:480px){.ups{grid-template-columns:minmax(0,1fr)}}
 .up{position:relative;display:flex;align-items:center;gap:12px;min-height:84px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:14px;background:var(--bg);cursor:pointer}
 .up:hover,.up:focus-within{border-color:var(--gold)}
@@ -106,6 +108,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 
   <fieldset>
     <legend><i>٢</i>بياناتك</legend>
+    <div id="wnb" role="radiogroup" aria-labelledby="wnl"><span class="lbl" id="wnl">مع أي رقم تواصلت معنا؟ <em>*</em></span><div class="wn" id="wn"></div></div>
+    <p class="hint" id="wnh" role="status" hidden></p>
     <label class="lbl" for="name">الاسم الكامل <em>*</em></label>
     <input type="text" id="name" autocomplete="name" placeholder="كما في جواز السفر">
     <div id="mom" hidden><label class="lbl" for="mother">اسم الأم كاملًا بالإنجليزية <em>*</em></label><input type="text" id="mother" dir="ltr" autocomplete="off"></div>
@@ -158,19 +162,20 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 </style>
 <aside class="side" aria-label="معاينة الطلب">
   <div class="phone">
-    <div class="phead"><span class="av">ي</span><div><b>يسرا للدراسة في الخارج</b><small dir="ltr">+249 92 401 5888</small></div></div>
+    <div class="phead"><span class="av">ي</span><div><b>يسرا للدراسة في الخارج</b><small dir="ltr" id="pn"></small></div></div>
     <div class="chat"><div class="bub" id="preview"></div></div>
   </div>
   <a class="send" id="send" href="#" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg>
-    أرسل طلبي عبر واتساب
+    ١. أرسل بيانات الطلب
   </a>
+  <button class="send two" type="button" id="docs">٢. أرسل الجواز والشهادات</button>
+  <p id="to" hidden style="margin:0;text-align:center;font-size:15px;color:var(--mut)">أرسل المستندات في نفس المحادثة: <bdi dir="ltr" id="ton" style="font-weight:800;color:var(--ink)"></bdi></p>
   <button class="copy" type="button" id="copy">نسخ نص الطلب</button>
   <p class="msg" id="msg" role="status"></p>
-  <div id="chk" hidden style="border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--paper);font-size:14px">لم يظهر نص الطلب مع المستندات في المحادثة؟ <a href="#" id="txtlink" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:700">أرسل نص الطلب من هنا</a></div>
   <div id="last" hidden style="border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;background:var(--paper)">
     <b style="display:block;font-size:16px;margin-bottom:6px">الخطوة الأخيرة 📎</b>
-    <span style="font-size:15px">بعد إرسال الرسالة في واتساب، اضغط علامة الإرفاق في نفس المحادثة وأرسل <b>صورة الجواز</b> و<b>الشهادات</b> التي اخترتها هنا، ليكتمل طلبك.</span>
+    <span style="font-size:15px">اضغط علامة الإرفاق في محادثة واتساب نفسها وأرسل <b>صورة الجواز</b> و<b>الشهادات</b> التي اخترتها هنا، ليكتمل طلبك.</span>
   </div>
 </aside>
 </main>
@@ -184,13 +189,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 <footer class="foot">
   <div class="wrap">
     <div><b>Yosra Study Abroad Services</b> — مكتبنا: بحري، الخرطوم (قرب كبري الحلفايا)</div>
-    <div>واتساب: <span dir="ltr">+249 92 401 5888</span> · <a href="mailto:yosrainternationalservices@gmail.com">yosrainternationalservices@gmail.com</a></div>
+    <div>واتساب: <span dir="ltr">+249 92 401 5888</span> (السودان) · <span dir="ltr">+90 533 821 11 83</span> (تركيا) · <a href="mailto:yosrainternationalservices@gmail.com">yosrainternationalservices@gmail.com</a></div>
   </div>
 </footer>
 
 <script>
 {
-const WA='249924015888';
+const NUM={sd:['249924015888','+249 92 401 5888','الرقم السوداني'],tr:['905338211183','+90 533 821 11 83','الرقم التركي']};
+let wk='';try{wk=localStorage.getItem('yosra-wa')||''}catch(e){}
+if(!NUM[wk])wk=Math.random()<.5?'sd':'tr';
+const keep=()=>{try{localStorage.setItem('yosra-wa',wk)}catch(e){}};keep();const AUTO=wk;
 const REC='رشّحوا لي الجامعة المناسبة';
 const C=[
  {k:'cyprus',n:'قبرص الشمالية',u:['جامعة الشرق الأدنى (Near East)','جامعة قبرص الدولية (CIU)','جامعة فاينال الدولية (Final)','جامعة قبرص آيدن (Aydin)','جامعة كيرينيا (Kyrenia)','الجامعة الأمريكية (GAU)','جامعة ألاسيا العالمية (Alasia)'],d:['بكالوريوس','ماجستير','دكتوراه','دبلوم'],m:{},h:'السفر إلى قبرص الشمالية لا يحتاج تأشيرة، والدراسة باللغة الإنجليزية.'},
@@ -208,6 +216,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const chip=(g,v,t)=>`<label class="chip"><input type="${t}" name="${g}" value="${esc(v)}"><span>${esc(v)}</span></label>`;
 $('countries').innerHTML=C.map(c=>chip('c',c.n,'radio')).join('');
 $('services').innerHTML=S.map(s=>`<label class="ck"><input type="checkbox" name="s" value="${esc(s)}" checked>${esc(s)}</label>`).join('');
+$('wn').innerHTML=[...Object.entries(NUM).map(([k,n])=>[k,`<b>${n[2]}</b> <bdi dir="ltr">${n[1]}</bdi>`]),['new','<b>لم أتواصل معكم بعد</b>']].map(([k,h])=>`<label class="ck"><input type="radio" name="wn" value="${k}"><span>${h}</span></label>`).join('');
 const val=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
 const cur=()=>C.find(x=>x.n===val('c'))||C[0];
 const isDeg=()=>['turkey','india'].includes(cur().k)&&val('d')==='ماجستير',isLang=()=>val('d')===LG;
@@ -245,18 +254,21 @@ function text(x){
   if(x.s.length)L.push('🧾 الخدمات: '+x.s.join('، '));
   if(x.note)L.push('','📝 ملاحظات: '+x.note);
   L.push('','📎 المستندات: الجواز '+(F.pass?'✅':'❌')+(isLang()?' | الشهادة ':' | الشهادة الثانوية ')+(F.cert?'✅':'❌')+(isDeg()?' | الشهادة الجامعية '+(F.deg?'✅':'❌'):''));
-  if(F.pass||F.cert||F.deg)L.push('(المستندات مرفقة في هذه المحادثة)');
+  if(F.pass||F.cert||F.deg)L.push('(أرسل المستندات بعد هذه الرسالة)');
   return L.join('\n');
 }
 function render(){
   const x=data(),t=text(x);
   $('preview').innerHTML=esc(t).replace(/—/g,'<span class="ph">—</span>');
-  $('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+  const w=val('wn');$('pn').textContent=w?NUM[wk][1]:'';$('to').hidden=!w;$('ton').textContent=NUM[wk][1];
+  $('wnh').hidden=!w;$('wnh').textContent=w==='new'?'اخترنا لك '+NUM[wk][2]+'، وستُفتح محادثته عند الإرسال.':w?'طلبك ومستنداتك تصل إلى '+NUM[wk][2]+' نفسه.':'';
+  $('send').href='https://wa.me/'+NUM[wk][0]+'?text='+encodeURIComponent(t);
 }
 function check(){
   const x=data(),miss=[];
   [['name','الاسم'],['nat','الجنسية'],['phone','رقم الواتساب']].forEach(([id,l])=>{const b=!x[id];$(id).classList.toggle('bad',b);if(b)miss.push(l)});
   if(cur().k==='turkey'){const b=!x.mom;$('mother').classList.toggle('bad',b);if(b)miss.push('اسم الأم')}
+  {const b=!val('wn');$('wnb').classList.toggle('bad',b);if(b)miss.unshift('الرقم الذي تواصلت معه')}
   if(!x.c)miss.unshift('الدولة');
   if(!x.d)miss.push('الدرجة العلمية');
   $('up-pass').classList.toggle('bad',!F.pass);$('up-cert').classList.toggle('bad',!F.cert);
@@ -286,6 +298,7 @@ function setFile(k,file){
 });
 const form=$('f');
 form.addEventListener('input',e=>{
+  if(e.target.name==='wn'){wk=NUM[e.target.value]?e.target.value:AUTO;keep();$('wnb').classList.remove('bad')}
   if(e.target.name==='c')fillUni();
   if(e.target.name==='d')fillMaj();
   if(e.target.name==='m')$('major').value='';
@@ -296,23 +309,29 @@ form.addEventListener('input',e=>{
 });
 form.addEventListener('submit',e=>e.preventDefault());
 form.addEventListener('change',render);
-$('txtlink').addEventListener('click',()=>{render();$('txtlink').href=$('send').href});
 form.addEventListener('keyup',render);
 form.addEventListener('compositionend',render);
-$('send').addEventListener('click',e=>{
+const say=(t,e)=>{$('msg').textContent=t;$('msg').className=e?'msg e':'msg'};
+function ready(){
   render();
   const miss=check();
-  if(miss.length||data().name.length<3){if(!miss.length){miss.push('الاسم كاملاً');$('name').classList.add('bad')}e.preventDefault();$('msg').textContent='أكمل من فضلك: '+miss.join('، ');$('msg').className='msg e';const f=document.querySelector('.bad');if(f){f.scrollIntoView({block:'center',behavior:'smooth'});if(f.focus)f.focus()}return}
-  const files=[F.pass,F.cert,F.deg].filter(Boolean);
-  try{
-    if(navigator.canShare&&navigator.canShare({files})){
-      e.preventDefault();
-      navigator.share({files,text:text(data()),title:'طلب تقديم — يسرا'}).then(()=>{$('msg').textContent='تم إرسال طلبك مع المستندات، سيتواصل معك فريق يسرا قريباً.';$('msg').className='msg';$('chk').hidden=false}).catch(err=>{if(err&&err.name==='AbortError'){$('msg').textContent='لم يكتمل الإرسال، اضغط الزر مرة أخرى واختر واتساب ثم محادثة يسرا.';$('msg').className='msg e'}else{$('last').hidden=false;location.href=$('send').href}});
-      return;
-    }
-  }catch(err){}
-  $('last').hidden=false;
-  $('msg').textContent='';$('msg').className='msg';
+  if(!miss.length&&data().name.length<3){miss.push('الاسم كاملًا');$('name').classList.add('bad')}
+  if(!miss.length)return true;
+  say('أكمل من فضلك: '+miss.join('، '),1);
+  const f=document.querySelector('.bad');if(f){f.scrollIntoView({block:'center',behavior:'smooth'});if(f.focus)f.focus({preventScroll:true})}
+  return false;
+}
+$('send').addEventListener('click',e=>{
+  if(!ready()){e.preventDefault();return}
+  say('بعد إرسال الرسالة ارجع إلى هنا واضغط الزر الثاني لإرسال المستندات.');
+});
+$('docs').addEventListener('click',()=>{
+  if(!ready())return;
+  const files=[F.pass,F.cert,F.deg].filter(Boolean),hand=()=>{$('last').hidden=false;$('last').scrollIntoView({block:'center',behavior:'smooth'})};
+  let ok=false;try{ok=!!(navigator.canShare&&navigator.canShare({files}))}catch(err){}
+  if(!ok){hand();return}
+  navigator.share({files,text:'📎 مستندات الطالب: '+data().name}).then(()=>say('شكرًا لك، سيتواصل معك فريق يسرا قريبًا.')).catch(err=>{
+    if(err&&err.name==='AbortError')say('لم يكتمل الإرسال، اضغط الزر الثاني مرة أخرى واختر واتساب ثم محادثة '+NUM[wk][1]+'.',1);else hand()});
 });
 $('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(text(data()));$('msg').textContent='تم نسخ النص، الصقه في محادثة واتساب مع يسرا.'}
