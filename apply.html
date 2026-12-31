@@ -73,7 +73,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .ck:has(input:checked){border-color:var(--gold)}
 .ups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .up[hidden]{display:none}
-.wn{display:grid;gap:8px}.wn bdi{color:var(--mut)}.wn .ck:has(input:checked){background:#fbe1e6}#wnb.bad .ck{border-color:var(--err)}
+
 .send.two{background:#fff;color:var(--wa);border:2px solid var(--wa)}
 @media(max-width:480px){.ups{grid-template-columns:minmax(0,1fr)}}
 .up{position:relative;display:flex;align-items:center;gap:12px;min-height:84px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:14px;background:var(--bg);cursor:pointer}
@@ -109,8 +109,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 
   <fieldset>
     <legend><i>٢</i>بياناتك</legend>
-    <div id="wnb" role="radiogroup" aria-labelledby="wnl"><span class="lbl" id="wnl">مع أي رقم تواصلت معنا؟ <em>*</em></span><div class="wn" id="wn"></div></div>
-    <p class="hint" id="wnh" role="status" hidden></p>
     <label class="lbl" for="name">الاسم الكامل <em>*</em></label>
     <input type="text" id="name" autocomplete="name" placeholder="كما في جواز السفر">
     <div id="mom" hidden><label class="lbl" for="mother">اسم الأم كاملًا بالإنجليزية <em>*</em></label><input type="text" id="mother" dir="ltr" autocomplete="off"></div>
@@ -196,7 +194,7 @@ let wk='';try{wk=localStorage.getItem('yosra-wa')||''}catch(e){}
 let src=new URLSearchParams(location.search).get('w')||'';if(!NUM[src])try{src=localStorage.getItem('yosra-src')||''}catch(e){src=''}
 if(NUM[src])wk=src;
 if(!NUM[wk])wk=Math.random()<.5?'sd':'tr';
-const keep=()=>{try{localStorage.setItem('yosra-wa',wk)}catch(e){}};keep();const AUTO=wk;
+const keep=()=>{try{localStorage.setItem('yosra-wa',wk)}catch(e){}};keep();
 const REC='رشّحوا لي الجامعة المناسبة';
 const C=[
  {k:'cyprus',n:'قبرص الشمالية',u:['جامعة الشرق الأدنى (Near East)','جامعة قبرص الدولية (CIU)','جامعة فاينال الدولية (Final)','جامعة قبرص آيدن (Aydin)','جامعة كيرينيا (Kyrenia)','الجامعة الأمريكية (GAU)','جامعة ألاسيا العالمية (Alasia)'],d:['بكالوريوس','ماجستير','دكتوراه','دبلوم'],m:{},h:'السفر إلى قبرص الشمالية لا يحتاج تأشيرة، والدراسة باللغة الإنجليزية.'},
@@ -212,7 +210,6 @@ const URLS={};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chip=(g,v,t)=>`<label class="chip"><input type="${t}" name="${g}" value="${esc(v)}"><span>${esc(v)}</span></label>`;
 $('countries').innerHTML=C.map(c=>chip('c',c.n,'radio')).join('');
-$('wn').innerHTML=[...Object.entries(NUM).map(([k,n])=>[k,`<b>${n[2]}</b> <bdi dir="ltr">${n[1]}</bdi>`]),['new','<b>لم أتواصل معكم بعد</b>']].map(([k,h])=>`<label class="ck"><input type="radio" name="wn" value="${k}"><span>${h}</span></label>`).join('');
 const val=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
 const cur=()=>C.find(x=>x.n===val('c'))||C[0];
 const isDeg=()=>['turkey','india'].includes(cur().k)&&val('d')==='ماجستير',isLang=()=>val('d')===LG;
@@ -269,10 +266,9 @@ function text(x,to){
 }
 let opened=false;
 function render(){
-  const x=data(),t=text(x);
+  const x=data(),t=text(x,!NUM[src]);
   $('preview').innerHTML=esc(t).replace(/—/g,'<span class="ph">—</span>');
-  const w=val('wn');$('pn').textContent=w?NUM[wk][1]:'';$('to').hidden=!w;$('ton').textContent=NUM[wk][1];
-  $('wnh').hidden=!w;$('wnh').textContent=w==='new'?'اخترنا لك '+NUM[wk][2]+'، وستُفتح محادثته عند الإرسال.':w?'طلبك ومستنداتك تصل إلى '+NUM[wk][2]+' نفسه.':'';
+  const w=NUM[src]?src:'new';$('pn').textContent=NUM[wk][1];$('to').hidden=false;$('ton').textContent=NUM[wk][1];
   $('send').href='https://wa.me/'+NUM[wk][0]+'?text='+encodeURIComponent(text(x,1));$('txtlink').href=$('send').href;
   $('sl').textContent=w!=='new'?'أرسل الطلب والمستندات':opened?'أرسل المستندات الآن':'أرسل طلبي عبر واتساب';
   $('tl').textContent=w==='new'&&!opened?'ستُفتح محادثة يسرا مباشرة:':'اختر واتساب، ثم محادثة يسرا:';
@@ -281,7 +277,6 @@ function check(){
   const x=data(),miss=[];
   [['name','الاسم'],['nat','الجنسية'],['phone','رقم الواتساب']].forEach(([id,l])=>{const b=!x[id];$(id).classList.toggle('bad',b);if(b)miss.push(l)});
   if(cur().k==='turkey'){const b=!x.mom;$('mother').classList.toggle('bad',b);if(b)miss.push('اسم الأم')}
-  {const b=!val('wn');$('wnb').classList.toggle('bad',b);if(b)miss.unshift('الرقم الذي تواصلت معه')}
   if(!x.c)miss.unshift('الدولة');
   if(!x.d)miss.push('الدرجة العلمية');
   $('up-pass').classList.toggle('bad',!F.pass);$('up-cert').classList.toggle('bad',!F.cert);
@@ -311,7 +306,6 @@ function setFile(k,file){
 });
 const form=$('f');
 form.addEventListener('input',e=>{
-  if(e.target.name==='wn'){opened=false;$('chk').hidden=true;const v=e.target.value;wk=NUM[v]?v:AUTO;keep();try{NUM[v]?localStorage.setItem('yosra-src',v):localStorage.removeItem('yosra-src')}catch(e){}$('wnb').classList.remove('bad')}
   if(e.target.name==='c')fillUni();
   if(e.target.name==='d')fillMaj();
   if(e.target.name==='m')$('major').value='';
@@ -351,7 +345,7 @@ function sheet(){
 }
 $('send').addEventListener('click',e=>{
   if(!ready()){e.preventDefault();return}
-  if(val('wn')==='new'&&!opened){
+  if(!NUM[src]&&!opened){
     opened=true;say('أرسل الرسالة في واتساب، ثم ارجع إلى هنا واضغط «أرسل المستندات الآن».');setTimeout(render,400);return;
   }
   const docs=[F.pass,F.cert,F.deg].filter(Boolean),hand=()=>{$('last').hidden=false;$('last').scrollIntoView({block:'center',behavior:'smooth'})};
@@ -369,7 +363,6 @@ $('copy').addEventListener('click',async()=>{
   $('msg').className='msg';
 });
 {const k=location.hash.slice(1),i=Math.max(0,C.findIndex(c=>c.k===k));document.querySelectorAll('input[name="c"]')[i].checked=true}
-if(NUM[src])document.querySelector('input[name="wn"][value="'+src+'"]').checked=true;
 fillUni();prefill();render();
 }
 </script>
