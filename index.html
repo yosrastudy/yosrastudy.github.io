@@ -650,10 +650,10 @@ function hd(){
 $('hb').onclick=()=>{H={n:0,b:-1,t:'',g:null,k:0};document.documentElement.style.overflow='hidden';$('hp').showModal();hd()};
 $('hp').onclose=()=>{document.documentElement.style.overflow='';$('hb').focus({preventScroll:true})};
 $('hp').onclick=e=>{if(e.target===$('hp')&&innerWidth>=700&&(e.clientX<$('hp').getBoundingClientRect().left||e.clientX>$('hp').getBoundingClientRect().right)){$('hp').close();return}const b=e.target.closest('[data-h]');if(!b)return;const v=b.dataset.v;switch(b.dataset.h){case'x':$('hp').close();return;case'back':H.n--;H.k=0;if(H.n<2)H.g=null;if(H.n<1)H.t='';break;case'b':H.b=+v;H.n=1;H.t='';break;case't':H.t=v;H.n=2;H.g=null;break;case'g':H.g=v;H.n=3;H.k=0;break;case'more':{const n=best().l.length;H.k=H.k+3<n?H.k+3:0;break}case'again':H={n:0,b:-1,t:'',g:null,k:0}}hd()};
-$('cs').onclick=e=>{const b=e.target.closest('button');if(b)pick(S.c===b.dataset.c?'all':b.dataset.c,1)};
-$('all').onclick=()=>pick('all',1);$('tb').onclick=e=>{const b=e.target.closest('button');if(b){S.i=b.dataset.c;draw()}};
+$('cs').onclick=e=>{const b=e.target.closest('button');if(b){const g=S.f==='لغة';if(g)S.f='';pick(S.c===b.dataset.c&&!g?'all':b.dataset.c,1)}};
+$('all').onclick=()=>{if(S.f==='لغة')S.f='';pick('all',1)};$('tb').onclick=e=>{const b=e.target.closest('button');if(b){S.i=b.dataset.c;draw()}};
 const to=i=>$(i).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-$('jp').onclick=()=>to('info');$('jl').onclick=()=>{S.q='';$('q').value='';S.v=S.f=S.u='';S.s='0';S.o=false;pick('turkey',1);to('res')};$('go').onclick=()=>to('res');$('q').onkeydown=e=>{if(e.key==='Enter'){e.target.blur();to('res')}};
+$('jp').onclick=()=>to('info');$('jl').onclick=()=>{S.q='';$('q').value='';S.v=S.u='';S.f='لغة';S.s='0';S.o=false;pick('turkey',1);to('res')};$('go').onclick=()=>to('res');$('q').onkeydown=e=>{if(e.key==='Enter'){e.target.blur();to('res')}};
 $('q').oninput=e=>{S.q=e.target.value;S.m=24;draw()};
 $('o').onchange=e=>{S.o=e.target.checked;S.m=24;draw()};
 for(const k of['v','f','u','s'])$(k).onchange=e=>{S[k]=e.target.value;S.m=24;draw()};
