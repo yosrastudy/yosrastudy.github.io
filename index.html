@@ -476,8 +476,107 @@ const IN=[
 
 ];
 const RQ={img:'الأحياء 75٪ والكيمياء 75٪',med:'الأحياء 70٪ والكيمياء 70٪',civ:'الرياضيات 65٪ والفيزياء 65٪',sur:'الرياضيات 50٪ والفيزياء 50٪',elm:'الرياضيات 75٪ والفيزياء 75٪',cs:'علمي: الرياضيات 50٪ والفيزياء 50٪. أدبي: الرياضيات 50٪ والجغرافيا 50٪',lit:'الرياضيات 50٪ والجغرافيا 50٪',x:'يؤكدها لك فريق يسرا'};
-const LV={b:['بكالوريوس','Bachelor'],d:['دبلوم','Diploma'],m:['ماجستير','Master']},lv=k=>X(...LV[k]);
+/* دراسات عليا، الشرق الأدنى: [عربي, إنجليزي, المجال, السنوات, رسوم الماجستير (0 = غير متاح), رسوم الدكتوراه] باليورو */
+const NG=[
+["العمارة","Architecture","عمارة وتصميم",2,2544,3055],
+["العمارة الداخلية","Interior Architecture","عمارة وتصميم",2,2544,3055],
+["عمارة المناظر الطبيعية","Landscape Architecture","عمارة وتصميم",2,2544,3055],
+["هندسة الذكاء الاصطناعي","Artificial Intelligence Engineering","هندسة",2,2544,3055],
+["الهندسة الطبية الحيوية","Biomedical Engineering","هندسة",2,2544,3055],
+["الهندسة المدنية","Civil Engineering","هندسة",2,2544,3055],
+["هندسة الحاسوب","Computer Engineering","هندسة",2,2544,3055],
+["هندسة البرمجيات","Software Engineering","هندسة",2,2544,3055],
+["هندسة نظم المعلومات","Information System Engineering","هندسة",2,2544,3055],
+["نظم المعلومات الحاسوبية","Computer Information Systems","حاسوب وتقنية",2,2544,3055],
+["علوم الحاسوب","Computer Science","حاسوب وتقنية",2,2544,3055],
+["الهندسة الكهربائية والإلكترونية","Electrical and Electronics Engineering","هندسة",2,2544,3055],
+["الهندسة الكهربائية والإلكترونية - الطاقة","Electric and Electronic Engineering - Power","هندسة",2,2544,3055],
+["الهندسة الكهربائية والإلكترونية - الاتصالات","Electric and Electronic Engineering - Telecommunication System","هندسة",2,2544,3055],
+["الهندسة الميكانيكية","Mechanical Engineering","هندسة",2,0,3055],
+["هندسة الميكاترونكس","Mechatronics Engineering","هندسة",2,2544,3055],
+["العلوم والهندسة البيئية","Environmental Sciences and Engineering","هندسة",2,2544,3055],
+["هندسة الأغذية","Food Engineering","هندسة",2,2544,3055],
+["هندسة البترول والغاز الطبيعي","Petroleum and Natural Gas Engineering","هندسة",2,2544,3055],
+["الهندسة الفيزيائية","Physics Engineering","هندسة",2,2544,3055],
+["الكيمياء","Chemistry","علوم",2,2544,3055],
+["الرياضيات","Mathematics","علوم",2,2544,3055],
+["الرياضيات التطبيقية والتحليل العددي والإحصاء","Applied Mathematics and Numerical Analysis Statistics","علوم",2,2544,3055],
+["التمريض","Nursing","صحة",2,2544,3055],
+["أساسيات التمريض وإدارة التمريض","Fundamentals of Nursing and Nursing Administration","صحة",2,2544,3055],
+["تمريض النساء والتوليد","Obstetrics and Gynecology Nursing","صحة",2,2544,3055],
+["القبالة","Midwifery","صحة",2,2544,3055],
+["إدارة المؤسسات الصحية","Health Institutions Administration","صحة",2,2544,3055],
+["الإحصاء الحيوي","Biostatistics","صحة",2,2544,3055],
+["علم التشريح","Anatomy","صحة",2,2544,3055],
+["علم الأنسجة والأجنة","Histology and Embryology","صحة",2,2544,3055],
+["الكيمياء الحيوية","Biochemistry","صحة",2,2544,3055],
+["الكيمياء الحيوية الطبية","Medical Biochemistry","صحة",2,2544,3055],
+["الأحياء الطبية والوراثة","Medical Biology and Genetics","صحة",2,2544,3055],
+["الأحياء الطبية والأحياء الدقيقة السريرية","Medical Biology and Clinical Microbiology","صحة",2,2544,3055],
+["الأحياء الدقيقة الطبية والسريرية","Medical Microbiology and Clinical Microbiology","صحة",2,2544,3055],
+["الطب الجزيئي","Molecular Medicine","صحة",2,2544,3055],
+["الحساسية والمناعة","Allergy and Immunology","صحة",2,2544,3055],
+["الصيدلة السريرية","Clinical Pharmacy","صحة",2,2544,3055],
+["علم الأدوية","Pharmacology","صحة",2,2544,3055],
+["علم النبات الصيدلي","Pharmaceutical Botany","صحة",2,2544,3055],
+["علم العقاقير","Pharmacognosy","صحة",2,2544,3055],
+["العلاج بالنباتات","Phytotherapy","صحة",2,2544,3055],
+["الكيمياء التحليلية","Analytical Chemistry","صحة",2,2544,3055],
+["علم السموم","Toxicology","صحة",2,2544,3055],
+["الطب الباطني البيطري","Veterinary Internal Medicine","صحة",2,2544,3055],
+["الأحياء الدقيقة البيطرية","Veterinary Microbiology","صحة",2,2544,3055],
+["الجراحة","Department of Surgery","صحة",2,2544,3055],
+["تغذية الحيوان وأمراض التغذية","Animal Nutrition and Nutritional Diseases","صحة",2,2544,3055],
+["صحة الأغذية وتقنيتها","Food Hygiene and Technology","صحة",2,2544,3055],
+["الإنتاج الحيواني","Zoo Technique","علوم",2,2544,3055],
+["إدارة الأعمال","Business Administration","إدارة وأدبي",2,2544,3055],
+["الأعمال الدولية","International Business","إدارة وأدبي",2,2544,3055],
+["البنوك والمحاسبة","Banking and Accounting","إدارة وأدبي",2,2544,3055],
+["البنوك والتمويل","Banking and Finance","إدارة وأدبي",2,2544,3055],
+["الاقتصاد","Economics","إدارة وأدبي",2,2544,3055],
+["التسويق","Marketing","إدارة وأدبي",2,2544,3055],
+["إدارة الابتكار والمعرفة","Innovational and Knowledge Management","إدارة وأدبي",2,2544,3055],
+["إدارة السياحة","Tourism Management","إدارة وأدبي",2,2544,3055],
+["القانون الدولي","International Law","إدارة وأدبي",2,2544,3055],
+["القانون البحري","Maritime Law","إدارة وأدبي",2,2544,3055],
+["العلاقات الدولية","International Relations","إدارة وأدبي",2,2544,3055],
+["العلوم السياسية","Political Science","إدارة وأدبي",2,2544,3055],
+["العلوم السياسية والعلاقات الدولية","Political Science & International Relations","إدارة وأدبي",2,2544,3055],
+["علاقات الاتحاد الأوروبي","European Union Relations","إدارة وأدبي",2,2544,3055],
+["علم النفس","Psychology","إدارة وأدبي",2,2544,3055],
+["الإرشاد والتوجيه النفسي","Guidance and Psychological Counselling","تربية",2,2544,3055],
+["التربية الخاصة","Special Education","تربية",2,2544,3055],
+["تعليم التربية الخاصة","Special Education Teaching","تربية",2,2544,3055],
+["المناهج وطرق التدريس","Curriculum and Instructions","تربية",2,2544,3055],
+["الإدارة والإشراف التربوي","Educational Administration Supervision","تربية",2,2544,3055],
+["تعليم تنمية الموارد البشرية","Human Resource Development Education","تربية",2,2544,3055],
+["تعليم الحاسوب وتقنيات التعليم","Computer Education and Instructional Technology","تربية",2,2544,3055],
+["تعليم الحاسوب والتقنيات الصناعية","Computer Education and Industrial Technology","تربية",2,2544,3055],
+["اللغة الإنجليزية وآدابها","English Language and Literature","إدارة وأدبي",2,2544,3055],
+["تدريس اللغة الإنجليزية","English Language Teaching","تربية",2,2544,3055],
+["تعليم اللغة الإنجليزية","English Language Education","تربية",2,0,3055],
+["التربية والإدارة البيئية","Environmental Education and Management","تربية",2,2544,3055],
+["الجغرافيا والتخطيط الحضري","Geography and Urban Planning","إدارة وأدبي",2,2544,3055],
+["الهندسة الكهربائية والإلكترونية (سنة واحدة)","Electrical and Electronics Engineering (1 year)","هندسة",1,7250,7250],
+["هندسة البترول والغاز الطبيعي (سنة واحدة)","Petroleum and Natural Gas Engineering (1 year)","هندسة",1,7250,7250],
+["الهندسة الميكانيكية (سنة واحدة)","Mechanical Engineering (1 year)","هندسة",1,7250,7250],
+["اللغة العربية والبلاغة (بالعربية)","Arabic Language and Rhetoric (taught in Arabic)","إدارة وأدبي",2,3336,3336],
+["البنوك والمحاسبة (بالعربية)","Banking and Accounting (taught in Arabic)","إدارة وأدبي",2,3336,3336],
+["البنوك والتمويل (بالعربية)","Banking and Finance (taught in Arabic)","إدارة وأدبي",2,3336,3336],
+["إدارة الأعمال (بالعربية)","Business Administration (taught in Arabic)","إدارة وأدبي",2,3336,3336],
+["الاقتصاد (بالعربية)","Economics (taught in Arabic)","إدارة وأدبي",2,3336,3336],
+["علم النفس العام (بالعربية)","General Psychology (taught in Arabic)","إدارة وأدبي",2,3336,3336],
+["علاقات الاتحاد الأوروبي (بالعربية)","European Union Relations (taught in Arabic)","إدارة وأدبي",2,3336,3336],
+["العلاقات الدولية (بالعربية)","International Relations (taught in Arabic)","إدارة وأدبي",2,3336,3336],
+["العلوم السياسية والعلاقات الدولية (بالعربية)","Political Science & International Relations (taught in Arabic)","إدارة وأدبي",2,3336,3336],
+["الدراسات الأمنية (بالعربية)","Security Studies (taught in Arabic)","إدارة وأدبي",2,3336,3336],
+["القانون الخاص (بالعربية)","Private Law (taught in Arabic)","إدارة وأدبي",2,3966,3966],
+["القانون العام (بالعربية)","Public Law (taught in Arabic)","إدارة وأدبي",2,3966,3966]
+];
+const NN=['المدة العادية 4 فصول دراسية. التمديد بعدها 623 يورو للفصل، والمادة التأسيسية 367 يورو.','Normal duration is 4 semesters. Extensions cost 623 euros per semester, and foundation courses 367 euros each.'];
+const LV={b:['بكالوريوس','Bachelor'],d:['دبلوم','Diploma'],m:['ماجستير','Master'],p:['دكتوراه','PhD']},lv=k=>X(...LV[k]);
 const M=[...CY.map(r=>({c:'cyprus',l:r[1]==='دبلوم سنتان'?'d':'b',a:r[0],e:EN[r[0]],f:r[1],o:r[3].map(o=>({u:o[0],y:r[2],p:o[1],d1:o[2],d2:o[3]})),n:r[4]})),
+...['m','p'].flatMap((l,i)=>NG.filter(r=>r[4+i]).map(r=>({c:'cyprus',l,a:r[0],e:r[1],f:r[2],y:r[3],o:[{u:'near',y:r[3],p:r[4+i]}],n:'',g:r[3]===2?NN:null}))),
 ...TR.map(r=>({c:'turkey',l:'',z:'trlang',a:r[0],e:EN[r[0]],f:r[1],y:r[2],o:[],n:''})),
 ...TB.map(r=>({c:'turkey',l:'b',a:r[0],e:r[1],f:r[2],y:4,o:[{u:'kilis',p:775,max:910}],n:''})),
 ...MA.map(r=>({c:'turkey',l:'m',y:2,a:r[0],e:r[1],f:r[2],o:[{u:'kilis',p:700,max:900}],n:''})),
@@ -485,9 +584,12 @@ const M=[...CY.map(r=>({c:'cyprus',l:r[1]==='دبلوم سنتان'?'d':'b',a:r[
 ...IN.map(r=>({c:'india',l:r[3],a:r[0],e:r[1],f:r[2],y:r[4],o:[{u:'kalinga',p:r[5],was:r[6]}],n:''}))];
 const FO=['طبي','صحة','هندسة','حاسوب وتقنية','إدارة وأدبي','عمارة وتصميم','إعلام وتقنية','طيران وبحرية','علوم','تربية','علوم إسلامية','رياضة','دبلوم سنتان','لغة'],CO=['cyprus','turkey','rwanda'];
 const FE={'طبي':'Medical','صحة':'Health','هندسة':'Engineering','حاسوب وتقنية':'Computing','إدارة وأدبي':'Business and humanities','عمارة وتصميم':'Architecture and design','إعلام وتقنية':'Media and technology','طيران وبحرية':'Aviation and maritime','دبلوم سنتان':'Two-year diploma','لغة':'Language','علوم':'Sciences','تربية':'Education','علوم إسلامية':'Islamic studies','رياضة':'Sports'},fn=f=>X(f,FE[f]);
-const INFO={cyprus:[['المستندات المطلوبة',['صورة الشهادة الثانوية، من عام 2022 فما فوق.','صورة جواز السفر.','الاسم بالإنجليزية مطابقًا تمامًا للاسم في الجواز.','التخصص والجامعة التي ترغب فيهما.','العمر لا يتجاوز 25 سنة.']],
+const INFO={cyprus:[['مستندات البكالوريوس والدبلوم',['صورة الشهادة الثانوية، من عام 2022 فما فوق.','صورة جواز السفر.','الاسم بالإنجليزية مطابقًا تمامًا للاسم في الجواز.','التخصص والجامعة التي ترغب فيهما.','العمر لا يتجاوز 25 سنة.']],
+['مستندات الماجستير',['الشهادة الثانوية بالإنجليزية.','الشهادة الجامعية.','شهادة التفاصيل (كشف الدرجات).','صورة جواز السفر.']],
+['مستندات الدكتوراه',['كل مستندات الماجستير.','شهادة الماجستير.']],
+['رسوم الماجستير والدكتوراه (الشرق الأدنى)',['الماجستير مع رسالة: 2,544 يورو سنويًا لمعظم التخصصات.','الدكتوراه: 3,055 يورو سنويًا لمعظم التخصصات.','البرامج بالعربية: 3,336 يورو سنويًا، والقانون الخاص والقانون العام 3,966 يورو.','برامج السنة الواحدة: 7,250 يورو.','المدة العادية 4 فصول دراسية، والتمديد بعدها 623 يورو للفصل.','المواد التأسيسية: 367 يورو للمادة الواحدة.','يؤكد لك فريق يسرا تقسيم الدفعات عبر واتساب.']],
 ['خطوات القبول والسفر',['بعد استلام مستنداتك نستخرج لك قبولًا مبدئيًا <b>مجانيًا</b> من الجامعة، خلال أسبوعين تقريبًا.','بعد صدور القبول المبدئي تسدد القسط الأول، وتختلف قيمته حسب الجامعة والتخصص.','يصدر القبول النهائي.','تجهّز <b>2,000 دولار أمريكي</b> نقدًا خاصة بك، فقد تُسأل في المطار عن المبلغ الذي تحمله.','تجهّز ثمن تذكرة الطيران بشكل منفصل.','تسافر وتلتحق بالجامعة. بداية الدراسة أول فبراير 2027 (شهر 2).'],1],
-['ما تشمله الرسوم',['الرسوم باليورو للسنة الواحدة، للعام الدراسي 2026 - 2027.','المواصلات من وإلى الجامعة طوال العام الدراسي.','الشرق الأدنى: تشمل ضريبة 5% ورسوم الطالب وتأمين 50 يورو.','قبرص الدولية: حسب منحة 75%.','أيدن: البرامج المدرّسة بالإنجليزية فقط. السعر 1,500 يورو سنويًا، أو «عرض الـ500»: 2,500 يورو للسنة الأولى، ثم 500 يورو لكل سنة بعدها.','كيرينيا: حسب منحة 50%، ولا تشمل ضريبة 5% ورسوم التسجيل 105 يورو (مرة واحدة) ورسوم خدمات الطالب 200 يورو سنويًا والتأمين الصحي 50 يورو.','الجامعة الأمريكية (جيرنه الأمريكية GAU): حسب منحة 80%.','لا تشمل سنة اللغة الإنجليزية التحضيرية في الشرق الأدنى (1,595 يورو للفصل)، ولا في كيرينيا (3,225 يورو، و3,500 يورو لطلاب هندسة الطيران والطيران المدني).']],
+['ما تشمله الرسوم',['الرسوم باليورو للسنة الواحدة، للعام الدراسي 2026 - 2027.','المواصلات من وإلى الجامعة طوال العام الدراسي.','بكالوريوس الشرق الأدنى: تشمل ضريبة 5% ورسوم الطالب وتأمين 50 يورو.','قبرص الدولية: حسب منحة 75%.','أيدن: البرامج المدرّسة بالإنجليزية فقط. السعر 1,500 يورو سنويًا، أو «عرض الـ500»: 2,500 يورو للسنة الأولى، ثم 500 يورو لكل سنة بعدها.','كيرينيا: حسب منحة 50%، ولا تشمل ضريبة 5% ورسوم التسجيل 105 يورو (مرة واحدة) ورسوم خدمات الطالب 200 يورو سنويًا والتأمين الصحي 50 يورو.','الجامعة الأمريكية (جيرنه الأمريكية GAU): حسب منحة 80%.','لا تشمل سنة اللغة الإنجليزية التحضيرية في الشرق الأدنى (1,595 يورو للفصل)، ولا في كيرينيا (3,225 يورو، و3,500 يورو لطلاب هندسة الطيران والطيران المدني).']],
 ['السفر والدفع',['السفر إلى قبرص الشمالية بدون تأشيرة.','تُدفع الرسوم في حساب الجامعة الموجود في خطاب القبول، أو عن طريقنا عبر بنكك.','تُقبل الشهادات السودانية والمصرية والعربية والأجنبية.']],
 ['السكن والإعاشة',['المعيشة: من 200 دولار شهريًا فما فوق حسب صرف الطالب.','الغرفة المنفردة: من 250 دولارًا شهريًا تقريبًا.','الغرفة المشتركة: نصف سعر المنفردة تقريبًا.','يُضاف الطلاب إلى قروب واتساب خاص بالسكن لاختيار الشقق والغرف.']]],
 turkey:[['رسوم البكالوريوس (جامعة كلس 7 ديسمبر)',['رسوم التقديم: 500 دولار، تُدفع مع التقديم.','كورس اللغة التركية إجباري: 5 مستويات، وسعر المستوى 250 دولارًا.','يُدفع أول مستوى مع التقديم، فيكون المطلوب عند التقديم <b>750 دولارًا</b>.','المستويات الأربعة الباقية تُدفع في تركيا، مستوى بمستوى.','رسوم السنة الدراسية: من 40,000 إلى 47,000 ليرة تركية حسب التخصص، أي من 775 إلى 910 دولارات تقريبًا بسعر الصرف في نهاية ديسمبر 2026.','المبلغ بالدولار يتغير مع سعر الليرة.','مدة البكالوريوس: 4 سنوات، بعد الانتهاء من كورس اللغة.','لغة الدراسة: التركية.']],
@@ -510,9 +612,12 @@ india:[['الرسوم (جامعة كالينجا)',['الرسوم بالدولا
 ['السكن',['السكن الجامعي: 1,500 دولار سنويًا، في غرفة من 6 أشخاص مع الوجبات.','لو وصلت قبل بداية الدراسة: السكن 150 دولارًا للشهر.']],
 ['طريقة الدفع',['تُدفع رسوم السنة الأولى كاملة في حساب الجامعة الموجود في خطاب القبول، قبل الوصول أو عنده.','تُدفع رسوم كل سنة كاملة قبل بداية الدراسة، ولا تقبل الجامعة التقسيط.']],
 ['اللغة والشهادات',['كورس اللغة الإنجليزية لمن يحتاجه: 150 دولارًا للشهر، والسكن معه 150 دولارًا للشهر، ويُدفعان عند الوصول.','أي شهادة بغير الإنجليزية تحتاج ترجمة إنجليزية معتمدة.']]]};
-const INFE={cyprus:[['Documents you need',['A photo of your secondary school certificate, issued in 2022 or later.','A photo of your passport.','Your name in English, exactly as written in your passport.','The specialty and university you want.','You must be no older than 25.']],
+const INFE={cyprus:[["Bachelor's and diploma documents",['A photo of your secondary school certificate, issued in 2022 or later.','A photo of your passport.','Your name in English, exactly as written in your passport.','The specialty and university you want.','You must be no older than 25.']],
+["Master's documents",['Your secondary school certificate in English.','Your university degree certificate.','Your transcript of grades.','A photo of your passport.']],
+['PhD documents',["All the master's documents.","Your master's certificate."]],
+["Master's and PhD fees (Near East)",["Master's with thesis: 2,544 euros per year for most specialties.",'PhD: 3,055 euros per year for most specialties.','Programs taught in Arabic: 3,336 euros per year, or 3,966 euros for private law and public law.','One-year programs: 7,250 euros.','Normal duration is 4 semesters. Extensions cost 623 euros per semester.','Foundation courses: 367 euros each.','The Yosra team confirms the installments on WhatsApp.']],
 ['Admission and travel steps',['Once we have your documents, we get you a <b>free</b> preliminary acceptance from the university, in about two weeks.','After the preliminary acceptance you pay the first installment. The amount depends on the university and specialty.','The final acceptance is issued.','Prepare <b>2,000 US dollars</b> of your own in cash, as you may be asked at the airport how much you are carrying.','Prepare the cost of your flight ticket separately.','You travel and join the university. Classes start in early February 2027.'],1],
-['What the fees cover',['Fees are in euros per year, for the 2026 - 2027 academic year.','Transport to and from the university all academic year.','Near East: includes 5% tax, student fees and 50 euros insurance.','Cyprus International: based on a 75% scholarship.','Aydin: English-taught programs only. The price is 1,500 euros per year, or the 500 Offer: 2,500 euros for the first year, then 500 euros for each year after.','Kyrenia: based on a 50% scholarship. Does not include 5% tax, the 105 euro registration fee (once), the 200 euro yearly student services fee or the 50 euro health insurance.','Girne American University (GAU): based on an 80% scholarship.','Does not include the English preparatory year at Near East (1,595 euros per semester) or Kyrenia (3,225 euros, or 3,500 euros for aviation engineering and civil aviation students).']],
+['What the fees cover',['Fees are in euros per year, for the 2026 - 2027 academic year.','Transport to and from the university all academic year.','Near East bachelor\'s: includes 5% tax, student fees and 50 euros insurance.','Cyprus International: based on a 75% scholarship.','Aydin: English-taught programs only. The price is 1,500 euros per year, or the 500 Offer: 2,500 euros for the first year, then 500 euros for each year after.','Kyrenia: based on a 50% scholarship. Does not include 5% tax, the 105 euro registration fee (once), the 200 euro yearly student services fee or the 50 euro health insurance.','Girne American University (GAU): based on an 80% scholarship.','Does not include the English preparatory year at Near East (1,595 euros per semester) or Kyrenia (3,225 euros, or 3,500 euros for aviation engineering and civil aviation students).']],
 ['Travel and payment',['No visa is needed to travel to Northern Cyprus.','You pay the fees into the university account shown in your acceptance letter, or through us by Bankak.','Sudanese, Egyptian, Arab and other foreign certificates are accepted.']],
 ['Housing and living',['Living costs: from 200 dollars a month, depending on your spending.','Single room: from about 250 dollars a month.','Shared room: about half the price of a single room.','Students join a WhatsApp housing group to choose apartments and rooms.']]],
 turkey:[["Bachelor's fees (Kilis 7 Aralik University)",['Application fee: 500 dollars, paid with your application.','The Turkish language course is compulsory: 5 levels at 250 dollars each.','The first level is paid with your application, so you pay <b>750 dollars</b> when you apply.','The other four levels are paid in Turkey, one level at a time.','Tuition: 40,000 to 47,000 Turkish lira per year depending on the specialty, about 775 to 910 dollars at the exchange rate at the end of December 2026.','The dollar amount changes with the lira rate.',"The Bachelor's takes four years, after the language course.",'Language of study: Turkish.']],
@@ -567,23 +672,23 @@ const AP='apply.html',TG='';
 const ap=(m,u,o)=>AP+'?'+(NUM[src]?'w='+src+'&amp;':'')+(m.o.length?'d='+m.l+'&amp;u='+u+'&amp;m='+encodeURIComponent(m.a):'d=t')+(o?'&amp;o=1':'')+'#'+m.c;
 const offer=m=>`<div class="of"><b>${X('عرض الـ500','The 500 Offer')}</b><p>${X('السنة الأولى 2,500 يورو، وكل سنة بعدها <strong>500 يورو فقط</strong>.','First year 2,500 euros, then <strong>only 500 euros</strong> for each year after.')}</p><p>${X('المجموع في 4 سنوات 4,000 يورو بدل 6,000.','Total over 4 years: 4,000 euros instead of 6,000.')}</p>${eqs('eur',[[X('السنة الأولى','First year'),2500],[X('كل سنة بعدها','Each year after'),500]])}<a href="${ap(m,'aydin',1)}"${TG}>${X('اطلب العرض','Get the offer')}</a></div>`;
 const price=(m,o)=>o.max?X('من '+o.p+' إلى '+o.max+' دولار',o.p+' to '+o.max+' dollars'):cur(m.c,o.p);
-const fee=(m,o)=>o.was?X('سنويًا بعد المنحة، بدل ','Per year after the scholarship, instead of ')+cur(m.c,o.was):m.c==='turkey'&&m.l==='b'?X('سنويًا تقريبًا (من 40,000 إلى 47,000 ليرة تركية)','Per year, approximately (40,000 to 47,000 Turkish lira)'):m.l==='m'?X('رسوم السنة، على قسطين','Per year, in two installments'):m.c==='rwanda'?yr(o.y)+X('، الرسوم سنويًا',', fees per year'):X('سنويًا','Per year')+(o.d1?X('، الدفعة الأولى ',', first installment ')+cur(m.c,o.d1):'')+(o.u==='kyr'?X('، وعند الوصول ضريبة 5% و335 يورو',', on arrival 5% tax and 335 euros'):o.d2?X('، وعند الوصول ',', on arrival ')+cur(m.c,o.d2):'');
+const fee=(m,o)=>o.was?X('سنويًا بعد المنحة، بدل ','Per year after the scholarship, instead of ')+cur(m.c,o.was):m.c==='turkey'&&m.l==='b'?X('سنويًا تقريبًا (من 40,000 إلى 47,000 ليرة تركية)','Per year, approximately (40,000 to 47,000 Turkish lira)'):m.c==='turkey'&&m.l==='m'?X('رسوم السنة، على قسطين','Per year, in two installments'):m.c==='rwanda'?yr(o.y)+X('، الرسوم سنويًا',', fees per year'):X('سنويًا','Per year')+(o.d1?X('، الدفعة الأولى ',', first installment ')+cur(m.c,o.d1):'')+(o.u==='kyr'?X('، وعند الوصول ضريبة 5% و335 يورو',', on arrival 5% tax and 335 euros'):o.d2?X('، وعند الوصول ',', on arrival ')+cur(m.c,o.d2):'');
 /* «أرسل لأهلي»: رسالة واتساب جاهزة، والطالب يختار من يرسل له */
 const phone=()=>WA===NUM.tr?'+90 533 821 11 83':'+249 92 401 5888';
 const wit=m=>m.c==='rwanda'?X('450 دولارًا، مرة واحدة','450 dollars, paid once'):m.c==='turkey'?(m.o.length?(m.l==='m'?850:750)+X(' دولارًا',' dollars'):X('من 1,150 إلى 1,200 دولار','1,150 to 1,200 dollars')):m.c==='india'?X('التسجيل 300 دولار مرة واحدة، والسكن مع الوجبات 1,500 دولار سنويًا','Registration 300 dollars once, hostel with meals 1,500 dollars per year'):'';
 const lng=m=>m.c==='turkey'&&m.o.length?X('الدراسة بالتركية، مع كورس لغة إجباري من 5 مستويات، المستوى 250 دولارًا','Taught in Turkish, with a compulsory 5-level language course, 250 dollars per level'):!m.o.length?X('5 مستويات، والأربعة الباقية تُدفع في تركيا مستوى بمستوى','5 levels. The other four are paid in Turkey, one level at a time'):'';
 const arr=o=>o.u==='kyr'?X('ضريبة 5% و335 يورو','5% tax and 335 euros'):o.d2?cur('cyprus',o.d2):'';
-const lines=(m,o)=>{const y=o&&o.y||m.y,w=wit(m),g=lng(m);return[...(y&&m.o.length?[[X('المدة','Duration'),yr(y)]]:[]),...(o?[[X('الرسوم في السنة','Fees per year'),price(m,o)]]:[]),...(o&&o.d1?[[X('الدفعة الأولى','First installment'),cur(m.c,o.d1)]]:[]),...(o&&arr(o)?[[X('عند الوصول','On arrival'),arr(o)]]:[]),...(w?[[X('مع التقديم','With the application'),w]]:[]),...(g?[[X('اللغة','Language'),g]]:[]),...(m.n?[[X('ملاحظة','Note'),X(m.n,'Kyrenia: plus flight training fees of 35,000 euros.')]]:[])]};
-const shr=(m,o)=>'https://wa.me/?text='+encodeURIComponent([X('السلام عليكم، هذا التخصص الذي أرغب في دراسته:','Hello, this is the specialty I would like to study:'),'','*'+X(m.a,m.e)+(m.l==='m'||m.l==='d'&&!/دبلوم/.test(m.a)?' ('+lv(m.l)+')':'')+'*',(o?un(o.u)+X('، ',', '):'')+cn(m.c),...lines(m,o).map(([k,v])=>k+': '+v),'',X('التفاصيل وبقية الجامعات:','Details and other universities:'),'https://yosrastudy.com','',X('يسرا للدراسة في الخارج','Yosra International Services'),phone()].join('\n'));
+const lines=(m,o)=>{const y=o&&o.y||m.y,w=wit(m),g=lng(m);return[...(y&&m.o.length?[[X('المدة','Duration'),yr(y)]]:[]),...(o?[[X('الرسوم في السنة','Fees per year'),price(m,o)]]:[]),...(o&&o.d1?[[X('الدفعة الأولى','First installment'),cur(m.c,o.d1)]]:[]),...(o&&arr(o)?[[X('عند الوصول','On arrival'),arr(o)]]:[]),...(w?[[X('مع التقديم','With the application'),w]]:[]),...(g?[[X('اللغة','Language'),g]]:[]),...(m.g?[[X('ملاحظة','Note'),X(...m.g)]]:[]),...(m.n?[[X('ملاحظة','Note'),X(m.n,'Kyrenia: plus flight training fees of 35,000 euros.')]]:[])]};
+const shr=(m,o)=>'https://wa.me/?text='+encodeURIComponent([X('السلام عليكم، هذا التخصص الذي أرغب في دراسته:','Hello, this is the specialty I would like to study:'),'','*'+X(m.a,m.e)+(m.l==='m'||m.l==='p'||m.l==='d'&&!/دبلوم/.test(m.a)?' ('+lv(m.l)+')':'')+'*',(o?un(o.u)+X('، ',', '):'')+cn(m.c),...lines(m,o).map(([k,v])=>k+': '+v),'',X('التفاصيل وبقية الجامعات:','Details and other universities:'),'https://yosrastudy.com','',X('يسرا للدراسة في الخارج','Yosra International Services'),phone()].join('\n'));
 const sh=(m,o,c)=>`<a class="${c||'sh'}" href="${shr(m,o)}" target="_blank" rel="noopener" aria-label="${X('أرسل لأهلي: ','Send to my family: ')+X(m.a,m.e)}">${X('أرسل لأهلي','Send to my family')}</a>`;
 function card(m){
  const os=m.o.filter(o=>!S.u||o.u===S.u).sort((a,b)=>shut(m,a.u)-shut(m,b.u)||(S.s==='1'?b.p-a.p:a.p-b.p)),y=m.y||(m.c==='cyprus'&&os[0].y),c=cn(m.c),n=X(m.a,m.e),sep=X('، ',', ');
- return `<article class="k"><div class="t"><h3>${n}${m.l==='m'?` <span class="lv">${lv('m')}</span>`:''}</h3>${L==='ar'?`<small><bdi dir="ltr">${m.e}</bdi></small>`:''}<small>${c+sep+fn(m.f)+(y?sep+yr(y):'')}</small></div>`+
+ return `<article class="k"><div class="t"><h3>${n}${m.l==='m'||m.l==='p'?` <span class="lv">${lv(m.l)}</span>`:''}</h3>${L==='ar'?`<small><bdi dir="ltr">${m.e}</bdi></small>`:''}<small>${c+sep+fn(m.f)+(y?sep+yr(y):'')}</small></div>`+
  os.map(o=>`<div class="u${shut(m,o.u)?' shut':''}"><strong>${un(o.u)}<br>${badge(shut(m,o.u))}</strong><span class="p">${price(m,o)}</span><span class="d">${fee(m,o)}${shut(m,o.u)?'':'<br>'+sh(m,o)}</span>${shut(m,o.u)?'':`<a href="${ap(m,o.u)}"${TG} aria-label="${X('قدّم على ','Apply for ')+n+X(' في ',' at ')+un(o.u)}">${X('قدّم','Apply')}</a>`}${eq(m,o)}</div>`+(o.u==='aydin'&&!shut(m,o.u)?offer(m):'')).join('')+
  (m.c==='rwanda'&&open1(m)?`<p class="r">${X('مع التقديم: <b>450 دولارًا</b> رسوم التقديم والقبول، تُدفع مرة واحدة، وهي غير الرسوم السنوية','With your application: <b>450 dollars</b> application and admission fee, paid once and separate from the yearly fees')}</p>`:'')+
  (m.c==='india'&&open1(m)?`<p class="r">${X('التسجيل <b>300 دولار</b> مرة واحدة، والسكن مع الوجبات <b>1,500 دولار</b> سنويًا','Registration <b>300 dollars</b> once, and hostel with meals <b>1,500 dollars</b> per year')}</p>`:'')+
  (m.c==='turkey'&&m.o.length&&open1(m)?`<p class="r">${m.l==='b'?X('مع التقديم: <b>750 دولارًا</b> (رسوم التقديم 500 + أول مستوى لغة 250)','With your application: <b>750 dollars</b> (application 500 + first language level 250)'):X('مع التقديم: <b>850 دولارًا</b> (رسوم القبول 600 + أول مستوى لغة 250)','With your application: <b>850 dollars</b> (admission 600 + first language level 250)')}</p><p class="r">${X('لغة الدراسة: <b>التركية</b>، مع كورس لغة إجباري من 5 مستويات','Taught in <b>Turkish</b>, with a compulsory 5-level language course')}</p>`:'')+
- (m.q?`<p class="r">${X('نسبة القبول: ','Admission grades: ')}<b>${X(RQ,RQE)[m.q]}</b></p>`:'')+(m.n?`<p class="r">${X(m.n,'Kyrenia: plus flight training fees of 35,000 euros.')}</p>`:'')+
+ (m.q?`<p class="r">${X('نسبة القبول: ','Admission grades: ')}<b>${X(RQ,RQE)[m.q]}</b></p>`:'')+(m.n?`<p class="r">${X(m.n,'Kyrenia: plus flight training fees of 35,000 euros.')}</p>`:'')+(m.g?`<p class="r">${X(...m.g)}</p>`:'')+
  (m.o.length?'':`<p style="margin-bottom:10px">${badge(shut(m,m.z))}</p>`+(shut(m,m.z)?'':`<div class="u"><strong>${X('مع التقديم','With your application')}</strong><span class="p">${X('من 1,150 إلى 1,200 دولار','1,150 to 1,200 dollars')}</span><span class="d" style="grid-column:1/-1">${X('رسوم التقديم 950 + أول مستوى من 200 إلى 250 دولارًا','Application fee 950 + first level 200 to 250 dollars')}</span>${eqs('usd',[[X('مع التقديم','With application'),1150,1200]])}</div><p class="r">${X('5 مستويات، والأربعة الباقية تُدفع في تركيا <b>مستوى بمستوى</b>.','5 levels. The other four are paid in Turkey, <b>one level at a time</b>.')}</p><p class="r">${X('الجامعة غير محددة، وتكون <b>حسب مكان القبول</b>.','The university is not fixed: it <b>depends on where you are accepted</b>.')}</p><p class="r">${X('<b>لكل الأعمار</b>، وتُقبل <b>الشهادات القديمة</b>.','<b>All ages</b> welcome, and <b>older certificates</b> are accepted.')}</p><p class="r" style="margin-bottom:10px">${X('المقاعد محدودة للجنسية السودانية.','Seats are limited for Sudanese nationals.')}</p><a class="ask" href="${ap(m)}"${TG}>${X('قدّم','Apply')}</a>${sh(m)}`))+'</article>'}
 function opts(el,first,list,val){el.innerHTML=`<option value="">${first}</option>`+list.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');el.value=val}
 function lang(){
@@ -600,7 +705,7 @@ function draw(){
  const ws=nm(S.q).split(/\s+/).filter(Boolean),lo=m=>{const p=m.o.filter(o=>!S.u||o.u===S.u).map(o=>(S.s==='1'&&o.max||o.p)*(m.c==='cyprus'?1.06:1));return!p.length?(S.s==='1'?-1200:1150):S.s==='1'?-Math.max(...p):Math.min(...p)};
  const r=inC.filter(m=>{if(S.v&&m.l!==S.v||S.f&&m.f!==S.f||S.u&&!m.o.some(o=>o.u===S.u))return false;const h=nm([m.a,m.e,m.f,FE[m.f],...(LV[m.l]||[]),CNA[m.c],CNE[m.c],...m.o.map(o=>UN[o.u]+' '+UNE[o.u]+' '+o.u)].join(' '));return ws.every(w=>h.includes(w))});
  const ro=r.filter(m=>!S.o||open1(m));r.length=0;r.push(...ro);
- r.sort((a,b)=>open1(b)-open1(a)||(S.c==='cyprus'&&S.s==='0'&&(a.f==='طبي')-(b.f==='طبي'))||lo(a)-lo(b)||FO.indexOf(a.f)-FO.indexOf(b.f)||(a.l==='m')-(b.l==='m')||CO.indexOf(a.c)-CO.indexOf(b.c));
+ const pg=m=>m.c==='cyprus'&&(m.l==='m'||m.l==='p');r.sort((a,b)=>open1(b)-open1(a)||pg(a)-pg(b)||(S.c==='cyprus'&&S.s==='0'&&(a.f==='طبي')-(b.f==='طبي'))||lo(a)-lo(b)||FO.indexOf(a.f)-FO.indexOf(b.f)||(a.l==='p')-(b.l==='p')||(a.l==='m')-(b.l==='m')||CO.indexOf(a.c)-CO.indexOf(b.c));
  const cs=CO.filter(c=>r.some(m=>m.c===c)).map(cn);$('n').textContent=r.length?many(r.length)+X(' في ',' in ')+(L==='en'?cs.join(', ').replace(/, ([^,]*)$/,' and $1'):cs.join(' و')):X('لا توجد نتائج','No results');
  $('vz').hidden=S.c==='all';if(VZ[S.c])$('vz').innerHTML='<b>'+X('الفيزا:','Visa:')+'</b> '+X(...VZ[S.c]);
  fxDraw();$('l').innerHTML=r.slice(0,S.m).map(card).join('')||'<div class="none">'+X('جرّب كلمة أخرى، أو اسألنا عبر واتساب.','Try another word, or ask us on WhatsApp.')+'</div>';
